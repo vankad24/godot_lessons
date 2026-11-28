@@ -16,7 +16,7 @@ func physics_update(delta: float):
 		transition.emit(self, "idle")
 		return
 
-	if Input.is_action_just_pressed("up"): # ??? and player.is_on_floor()
+	if Input.is_action_just_pressed("up"):
 		transition.emit(self, "jump")
 		return
 	

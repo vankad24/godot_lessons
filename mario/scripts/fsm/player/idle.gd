@@ -5,7 +5,7 @@ func enter():
 	actor.reset_jumps()
 	
 func physics_update(delta: float) -> void:
-	if Input.is_action_just_pressed("up") and actor.is_on_floor():
+	if Input.is_action_just_pressed("up"):
 		transition.emit(self, "jump")
 		return
 
