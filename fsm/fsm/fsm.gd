@@ -43,7 +43,7 @@ func change_state(old_state: State, new_state_name: String):
 	
 func _process(delta: float) -> void:
 	current_state.update(delta)
-		
+
 
 func _physics_process(delta: float) -> void:
 	current_state.physics_update(delta)
