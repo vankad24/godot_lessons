@@ -3,9 +3,20 @@
 [ext_resource type="Script" uid="uid://c7m8814h75y37" path="res://scripts/fsm/fsm.gd" id="1_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://bpc2a2t723vc7" path="res://assets/player/Idle (32x32).png" id="1_qlg0r"]
 [ext_resource type="Script" uid="uid://dkaxg3uhhtxch" path="res://scripts/player.gd" id="1_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://hbsxvxedn70c" path="res://assets/player/Fall (32x32).png" id="2_7vyk4"]
 [ext_resource type="Script" uid="uid://cjgoddes56far" path="res://scripts/fsm/player/idle.gd" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dvq6bm5pgahum" path="res://assets/player/Run (32x32).png" id="2_tuyoq"]
 [ext_resource type="Script" uid="uid://53sysvh2q2ac" path="res://scripts/fsm/player/walk.gd" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://jv7myyw816em" path="res://assets/player/Jump (32x32).png" id="4_2l4js"]
+[ext_resource type="Script" uid="uid://br87ph4asimpp" path="res://scripts/fsm/player/jump.gd" id="7_6eyoc"]
+[ext_resource type="Script" uid="uid://dl1y722kxv5er" path="res://scripts/fsm/player/fall.gd" id="8_eojnx"]
+[ext_resource type="AudioStream" uid="uid://bj7cwyl6n5ded" path="res://assets/audio/step.ogg" id="11_xhtjm"]
+[ext_resource type="AudioStream" uid="uid://cm3j3dh475paa" path="res://assets/audio/jump.ogg" id="12_k4v7y"]
+[ext_resource type="AudioStream" uid="uid://fsnw6pe7q7gh" path="res://assets/audio/landing.ogg" id="13_xrqxk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jk2m4"]
+atlas = ExtResource("2_7vyk4")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("1_qlg0r")
@@ -50,6 +61,10 @@ region = Rect2(288, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_qfm1y"]
 atlas = ExtResource("1_qlg0r")
 region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhtjm"]
+atlas = ExtResource("4_2l4js")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fulsm"]
 atlas = ExtResource("2_tuyoq")
@@ -103,6 +118,14 @@ region = Rect2(352, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_jk2m4")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_fjrip")
 }, {
 "duration": 1.0,
@@ -137,6 +160,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhtjm")
+}],
+"loop": 1,
+"name": &"jump",
 "speed": 5.0
 }, {
 "frames": [{
@@ -178,7 +209,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 5.0
+"speed": 15.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
@@ -189,7 +220,9 @@ script = ExtResource("1_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1231965940]
 sprite_frames = SubResource("SpriteFrames_7gti0")
-animation = &"idle"
+animation = &"walk"
+frame = 7
+frame_progress = 0.44236356
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=796784091]
 position = Vector2(0, 4)
@@ -211,4 +244,21 @@ script = ExtResource("2_dqkch")
 [node name="walk" type="Node" parent="fsm" unique_id=2078888416]
 script = ExtResource("3_qlg0r")
 
+[node name="jump" type="Node" parent="fsm" unique_id=1600178542]
+script = ExtResource("7_6eyoc")
+
+[node name="fall" type="Node" parent="fsm" unique_id=1457915855]
+script = ExtResource("8_eojnx")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1064613267]
+
+[node name="StepPlayer" type="AudioStreamPlayer" parent="." unique_id=1974148719]
+stream = ExtResource("11_xhtjm")
+pitch_scale = 1.73
+
+[node name="JumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1638478120]
+stream = ExtResource("12_k4v7y")
+
+[node name="LandPlayer" type="AudioStreamPlayer" parent="." unique_id=344411915]
+stream = ExtResource("13_xrqxk")
+volume_db = -7.0

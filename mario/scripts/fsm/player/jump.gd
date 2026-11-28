@@ -1,29 +1,22 @@
 extends State
 
-class_name Jump
-
-
 func enter():
 	actor.jump()
-	sprite.play("jump")
-
-	
-func update(delta: float):
-	var player = actor as CharacterBody2D
-	var direction := Input.get_axis("ui_left", "ui_right")
-	player.move(direction)
-	
-	if player.is_on_floor():
-		transition.emit(self, "idle")
-	elif player.velocity.y > 0:
-		transition.emit(self, "fall")
-	elif Input.is_action_just_pressed("ui_accept") and !player.is_on_floor():
-		transition.emit(self, "double_jump")
+	actor.sprite.play("jump")
+	actor.jump_player.play()
 		
-
-	#if Input.get_axis("ui_left", "ui_right"):
-		#transition.emit(self, "walk")
-	pass
+func physics_update(delta: float):
+	if Input.is_action_just_pressed("up") and actor.can_jump():
+		transition.emit(self, "jump")
+		return
 	
+	if actor.velocity.y >= 0:
+		transition.emit(self, "fall")
+		return
+		
+	var direction := Input.get_axis("left", "right")
+	actor.move_with_lerp(direction)
+	
+		
 func exit():
 	pass

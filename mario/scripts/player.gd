@@ -2,33 +2,55 @@ extends CharacterBody2D
 
 
 
-const JUMP_VELOCITY = -400.0
-const SPEED = 300.0
+var SPEED = 300.0
+var SLIDING_SPEED = 1
+var JUMP_VELOCITY = -400.0
+var GRAVITY = 800
+var STUN_TIME = 0.5
+var PICKUP_DISTANCE = 40
+var THROW_FORCE = 400
+var MAX_JUMPS = 3
+
+var jumps_left = 0
+
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var step_player: AudioStreamPlayer = $StepPlayer
+@onready var jump_player: AudioStreamPlayer = $JumpPlayer
+@onready var land_player: AudioStreamPlayer = $LandPlayer
 
 
 func jump():
 	velocity.y = JUMP_VELOCITY
+	jumps_left-=1
+	
+func reset_jumps():
+	jumps_left = MAX_JUMPS
+	
+func can_jump():
+	return jumps_left > 0
 
 func move(direction):
 	if direction:
 		velocity.x = direction * SPEED
 		sprite.flip_h = direction < 0
 
-func stop():
-	velocity.x = move_toward(velocity.x, 0, SPEED)
-	
+func move_with_lerp(direction):
+	velocity.x = lerp(velocity.x, direction * SPEED, 0.2)
+	if direction:
+		sprite.flip_h = direction < 0
+
+func stop_with_sliding():
+	velocity.x = move_toward(velocity.x, 0, SPEED / SLIDING_SPEED)
+
+func stop_hard():
+	velocity.x = 0
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	
 	move_and_slide()
 
 

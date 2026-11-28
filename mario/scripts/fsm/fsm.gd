@@ -36,8 +36,8 @@ func change_state(old_state: State, new_state_name: String):
 		return 
 	if current_state:
 		current_state.exit()
+	new_state.enter() # гарантирует, что enter вызовется первее update
 	current_state = new_state
-	current_state.enter()
 	
 func _process(delta: float) -> void:
 	current_state.update(delta)
