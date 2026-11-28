@@ -210,3 +210,5 @@ script = ExtResource("2_dqkch")
 
 [node name="walk" type="Node" parent="fsm" unique_id=2078888416]
 script = ExtResource("3_qlg0r")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1064613267]

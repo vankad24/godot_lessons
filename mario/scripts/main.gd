@@ -1,11 +1,81 @@
-extends Node
+extends Node2D
+
+var current_level: Node2D = null
+var levels: Dictionary = {
+	"training": preload("res://scenes/levels/training.tscn"),
+}
+
+@onready var level = $Level
+@onready var player = $Player
+@onready var menu = $UI/Menu
+@onready var hud = $UI/Hud
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _ready() -> void:	
+	#menu.update_levels(levels.keys())
+	load_level(levels.keys()[0])
+	#menu.level_changed.connect(load_level)
+	
+	load_settings()
+	
+	
 func _process(delta: float) -> void:
 	pass
+
+
+func load_level(name):
+	if current_level:
+		current_level.queue_free()
+	if name in levels:
+		current_level = levels[name].instantiate()
+		player.position = current_level.get_node("Spawn").global_position
+		level.add_child(current_level)
+	var camera: Camera2D = player.get_node("Camera2D")
+	match name:
+		"training": camera.enabled = false
+		"infinity": 
+			camera.enabled = true
+			camera.limit_left = 0
+			camera.limit_bottom = 648
+			camera.limit_top = 0
+			current_level.camera = camera
+			current_level.player = player
+			current_level.hud = hud
+			current_level.start_game()
+		
+	
+func pause():
+	if not menu.visible:
+		get_tree().paused = true
+		menu.visible = true
+	else:
+		get_tree().paused = false
+		menu.visible = false
+	
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		pause()
+	
+	
+func save_settings():
+	var config: ConfigFile = ConfigFile.new()
+	var settings = menu.get_settings()
+	for key in settings:
+		config.set_value("general", key, settings[key])
+		config.save("user://mario.cfg")
+	
+	
+func load_settings():	
+	#await get_parent().ready # wait root node to finish init and @onready
+
+	var config: ConfigFile = ConfigFile.new()
+	var result = config.load("user://mario.cfg")
+	var settings: Dictionary = {}
+	if result == OK:
+		for key in config.get_section_keys("general"):
+			settings[key] = config.get_value("general", key)
+			
+	
+	#menu.load_settings(settings)

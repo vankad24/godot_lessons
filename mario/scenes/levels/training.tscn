@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d0aln34o6o63v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stdit"]
+size = Vector2(369, 12)
+
+[node name="Training" type="Node2D" unique_id=508223971]
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=906906277]
+position = Vector2(284, 57)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1947667062]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1964349675]
+position = Vector2(256, 183)
+shape = SubResource("RectangleShape2D_stdit")

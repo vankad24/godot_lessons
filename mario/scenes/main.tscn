@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://d0ryh0i7yqwar"]
 
-[ext_resource type="PackedScene" uid="uid://c6qn7pyfgj16s" path="res://scenes/player.tscn" id="1_o5qli"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gti0"]
-size = Vector2(369, 12)
+[ext_resource type="Script" uid="uid://bc26ucfioeudb" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://c6qn7pyfgj16s" path="res://scenes/characters/player.tscn" id="1_o5qli"]
 
 [node name="Main" type="Node2D" unique_id=1573340051]
+script = ExtResource("1_0wfyh")
+
+[node name="Level" type="Node" parent="." unique_id=148665970]
 
 [node name="Player" parent="." unique_id=935870915 instance=ExtResource("1_o5qli")]
 position = Vector2(256, 114)
 scale = Vector2(2, 2)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1555513160]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1507848716]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=424668542]
-position = Vector2(256, 183)
-shape = SubResource("RectangleShape2D_7gti0")
+[node name="Hud" type="Node2D" parent="UI" unique_id=133491082]
+
+[node name="Menu" type="Node2D" parent="UI" unique_id=1322120294]
+visible = false
