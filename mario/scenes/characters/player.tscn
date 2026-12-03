@@ -256,10 +256,13 @@ script = ExtResource("8_eojnx")
 [node name="StepPlayer" type="AudioStreamPlayer" parent="." unique_id=1974148719]
 stream = ExtResource("11_xhtjm")
 pitch_scale = 1.73
+bus = &"SFX"
 
 [node name="JumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1638478120]
 stream = ExtResource("12_k4v7y")
+bus = &"SFX"
 
 [node name="LandPlayer" type="AudioStreamPlayer" parent="." unique_id=344411915]
 stream = ExtResource("13_xrqxk")
 volume_db = -7.0
+bus = &"SFX"

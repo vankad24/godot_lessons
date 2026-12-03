@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c73s0jgnxlksg" path="res://assets/parallax/parallax-mountain-montain-far.png" id="2_pw68u"]
 [ext_resource type="Texture2D" uid="uid://di5uftgri0ttj" path="res://assets/parallax/parallax-mountain-mountains.png" id="3_m0h13"]
 [ext_resource type="Texture2D" uid="uid://0kris3x5voa8" path="res://assets/parallax/parallax-mountain-foreground-trees.png" id="4_6b7eo"]
+[ext_resource type="AudioStream" uid="uid://decg16iayc54a" path="res://assets/audio/background_2.ogg" id="6_m0h13"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stdit"]
 size = Vector2(4586, 52)
@@ -61,3 +62,8 @@ position = Vector2(609, 381)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1964349675]
 position = Vector2(738, 650)
 shape = SubResource("RectangleShape2D_stdit")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1267789524]
+stream = ExtResource("6_m0h13")
+autoplay = true
+bus = &"Music"
