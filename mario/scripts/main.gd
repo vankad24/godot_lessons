@@ -31,18 +31,18 @@ func load_level(name):
 		current_level = levels[name].instantiate()
 		player.position = current_level.get_node("Spawn").global_position
 		level.add_child(current_level)
-	var camera: Camera2D = player.get_node("Camera2D")
+	var camera: Camera2D = player.camera
 	match name:
-		"training": camera.enabled = false
-		"infinity": 
+		#"training": camera.enabled = false
+		"training": 
 			camera.enabled = true
 			camera.limit_left = 0
 			camera.limit_bottom = 648
 			camera.limit_top = 0
 			current_level.camera = camera
 			current_level.player = player
-			current_level.hud = hud
-			current_level.start_game()
+			#current_level.hud = hud
+			#current_level.start_game()
 		
 	
 func pause():

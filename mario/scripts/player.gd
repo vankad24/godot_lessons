@@ -18,6 +18,7 @@ var jumps_left = 0
 @onready var step_player: AudioStreamPlayer = $StepPlayer
 @onready var jump_player: AudioStreamPlayer = $JumpPlayer
 @onready var land_player: AudioStreamPlayer = $LandPlayer
+@onready var camera: Camera2D = $Camera2D
 
 
 func jump():
