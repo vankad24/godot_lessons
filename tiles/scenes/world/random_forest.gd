@@ -6,23 +6,51 @@ enum RandomType {
 	Perlin
 }
 
-@export var size: Vector2i = Vector2i(10, 10)
+@export var size: Vector2i = Vector2i(100, 100)
 @export var random_type: RandomType = RandomType.Random
 @export var creature: PackedScene = null
 @export var ncreatures: int = 1
 
 @onready var water: TileMapLayer = $Water
 @onready var ground: TileMapLayer = $Ground
-@onready var decorations: TileMapLayer = $Trees
+@onready var decorations: TileMapLayer = $Decorations
+
+var map: Array[Array]
 
 
 func _place_character(character: CharacterBody2D):
-	character.global_position = Vector2(0,0)
-	
+	#character.global_position = Vector2(0,0)
+	var pos: Vector2i = MapGen._get_random_free_cell(map)
+	character.global_position = ground.map_to_local(pos)
 
 func _ready() -> void:
-	pass # Replace with function body.
-
+	
+	match random_type:
+		RandomType.Random: map = MapGen._random_map(size)
+	#map = MapGen._empty_map(size)
+	_render(map)
+	
+	
+func _render(map: Array[Array]):
+	water.clear()
+	ground.clear()
+	decorations.clear()
+	
+	var ground_cells: Array[Vector2i] = []
+	
+	for y in size.y:
+		for x in size.x:
+			var pos = Vector2i(x, y)
+			water.set_cell(pos, 0, Vector2i(0,0))
+			if map[y][x] > 0:
+				ground_cells.append(pos)
+			
+	ground.set_cells_terrain_connect(ground_cells, 0, 0)
+	
+	
+	
+		
+		
 
 func _process(delta: float) -> void:
 	pass

@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://u73wvnef1cug" path="res://assets/characters/character_spritesheet.png" id="2_gmlin"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aulb5"]
-radius = 5.0
-height = 12.0
+radius = 4.0
+height = 8.0
 
 [sub_resource type="Animation" id="Animation_dovo2"]
 length = 0.001
@@ -39,7 +39,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_0owmy"]
 resource_name = "walk_down"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -57,7 +57,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_lvxji"]
 resource_name = "walk_left"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -75,7 +75,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_p47bc"]
 resource_name = "walk_right"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -93,7 +93,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_75vfm"]
 resource_name = "walk_up"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"

@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://jbwuodrro3sk" path="res://assets/tilesets/water.tres" id="2_is006"]
 [ext_resource type="TileSet" uid="uid://ev4wd3nec5v4" path="res://assets/tilesets/ground.tres" id="3_b3k4m"]
 [ext_resource type="TileSet" uid="uid://d2k1r21nqgn2p" path="res://assets/tilesets/trees.tres" id="4_mur1j"]
+[ext_resource type="PackedScene" uid="uid://epqcuai30rpu" path="res://scenes/items/teleport.tscn" id="5_b3k4m"]
 
 [node name="Meadow" type="Node2D" unique_id=1146710486]
 script = ExtResource("1_rsdmr")
@@ -23,3 +24,7 @@ tile_set = ExtResource("3_b3k4m")
 [node name="Trees" type="TileMapLayer" parent="." unique_id=1751270201]
 tile_map_data = PackedByteArray("AAAdAAgAAAAAAAAAAAAdAAkAAAAAAAEAAAAjAAcAAAAAAAAAAAAjAAgAAAAAAAEAAAAkAAoAAAADAAAAAAAkAAsAAAADAAEAAAAlAAoAAAAEAAAAAAAlAAsAAAAEAAEAAAAeAAsAAAADAAAAAAAeAAwAAAADAAEAAAAfAAsAAAAEAAAAAAAfAAwAAAAEAAEAAAAZAAYAAAADAAAAAAAZAAcAAAADAAEAAAAaAAYAAAAEAAAAAAAaAAcAAAAEAAEAAAAnAAYAAAADAAAAAAAnAAcAAAADAAEAAAAoAAYAAAAEAAAAAAAoAAcAAAAEAAEAAAA=")
 tile_set = ExtResource("4_mur1j")
+
+[node name="Teleport" parent="." unique_id=2089288025 instance=ExtResource("5_b3k4m")]
+position = Vector2(422, 168)
+destination = "random_forest"

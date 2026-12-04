@@ -22,4 +22,5 @@ func _load_level(name: String):
 	var node: Node2D = load(levels[name]).instantiate()
 	current_level = node
 	world.add_child(node)
+	world.move_child(node, 0)
 	node._place_character(player)
