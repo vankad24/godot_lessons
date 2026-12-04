@@ -16,7 +16,7 @@ tile_set = ExtResource("1_n3gnq")
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1605251411]
 tile_set = ExtResource("2_idvus")
 
-[node name="Trees" type="TileMapLayer" parent="." unique_id=674321549]
+[node name="Decorations" type="TileMapLayer" parent="." unique_id=674321549]
 tile_set = ExtResource("3_kvuur")
 
 [node name="Creatures" type="Node2D" parent="." unique_id=1542216870]

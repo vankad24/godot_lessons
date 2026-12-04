@@ -13,15 +13,8 @@ enum RandomType {
 
 @onready var water: TileMapLayer = $Water
 @onready var ground: TileMapLayer = $Ground
-@onready var trees: TileMapLayer = $Trees
+@onready var decorations: TileMapLayer = $Trees
 
-var ground_tiles_ids = {
-	"ground": Vector2i(1,1)
-}
-
-var water_tiles_ids = {
-	"ground": Vector2i(0,0)
-}
 
 func _place_character(character: CharacterBody2D):
 	character.global_position = Vector2(0,0)
