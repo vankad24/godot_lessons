@@ -3,7 +3,8 @@ extends Node2D
 
 enum RandomType {
 	Random,
-	Perlin
+	Perlin,
+	Kruskal
 }
 
 @export var size: Vector2i = Vector2i(100, 100)
@@ -27,9 +28,13 @@ func _place_character(character: CharacterBody2D):
 func _ready() -> void:
 	
 	match random_type:
-		RandomType.Random: map = MapGen._random_map(size)
-	#map = MapGen._empty_map(size)
-	MapGen._decorate(map, 0.2)
+		RandomType.Random:
+			map = MapGen._random_map(size)
+			MapGen._decorate(map, 0.2)
+		RandomType.Perlin: map = MapGen._perlin_map(size)
+		RandomType.Kruskal: map = MapGen._kruskal_map(size)
+
+	
 	_render(map)
 	
 	

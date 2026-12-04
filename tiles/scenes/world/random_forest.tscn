@@ -27,6 +27,7 @@ sources/0 = SubResource("TileSetAtlasSource_kvuur")
 [node name="RandomForest" type="Node2D" unique_id=1713039381]
 y_sort_enabled = true
 script = ExtResource("1_idvus")
+random_type = 2
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1112469530]
 
