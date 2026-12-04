@@ -17,6 +17,7 @@ enum RandomType {
 
 var map: Array[Array]
 
+var trees = [Vector2i(0,0), Vector2i(1, 0), Vector2i(3, 0)]
 
 func _place_character(character: CharacterBody2D):
 	#character.global_position = Vector2(0,0)
@@ -28,6 +29,7 @@ func _ready() -> void:
 	match random_type:
 		RandomType.Random: map = MapGen._random_map(size)
 	#map = MapGen._empty_map(size)
+	MapGen._decorate(map, 0.2)
 	_render(map)
 	
 	
@@ -44,13 +46,13 @@ func _render(map: Array[Array]):
 			water.set_cell(pos, 0, Vector2i(0,0))
 			if map[y][x] > 0:
 				ground_cells.append(pos)
+				if map[y][x] == 2:
+					decorations.set_cell(pos, 0, trees.pick_random())
+				
 			
 	ground.set_cells_terrain_connect(ground_cells, 0, 0)
 	
 	
-	
-		
-		
 
 func _process(delta: float) -> void:
 	pass
