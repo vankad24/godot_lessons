@@ -15,5 +15,9 @@ func physics_update(delta: float) -> void:
 		return
 	else:
 		actor.stop_with_sliding()
-		
+	
+	
+	if not actor.is_on_floor():
+		transition.emit(self, "fly")
+		return
 	

@@ -20,6 +20,10 @@ func physics_update(delta: float):
 		transition.emit(self, "jump")
 		return
 	
+	if not actor.is_on_floor():
+		transition.emit(self, "fly")
+		return
+	
 func exit() -> void:
 	actor.step_player.stop()
 	

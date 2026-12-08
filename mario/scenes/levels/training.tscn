@@ -10,6 +10,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stdit"]
 size = Vector2(4586, 52)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gti0"]
+size = Vector2(405.5, 222.5)
+
 [node name="Training" type="Node2D" unique_id=508223971]
 script = ExtResource("1_pw68u")
 
@@ -62,6 +65,12 @@ position = Vector2(609, 381)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1964349675]
 position = Vector2(738, 650)
 shape = SubResource("RectangleShape2D_stdit")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1448040456]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=660941212]
+position = Vector2(740.25, 524.75)
+shape = SubResource("RectangleShape2D_7gti0")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1267789524]
 stream = ExtResource("6_m0h13")

@@ -27,17 +27,18 @@ func _ready() -> void:
 
 
 func change_state(old_state: State, new_state_name: String):
-	print("change state", new_state_name)
+	print("change state: ", new_state_name)
 	if old_state != current_state:
-		print("какая-то фигня, не тот state")
+		print("какая-то фигня, был state: ",old_state," сейчас ", current_state, " стал ", new_state_name)
 		return
 	var new_state = states.get(new_state_name.to_lower())
 	if !new_state:
 		return 
 	if current_state:
 		current_state.exit()
-	new_state.enter() # гарантирует, что enter вызовется первее update
 	current_state = new_state
+	new_state.enter()
+	
 	
 func _process(delta: float) -> void:
 	current_state.update(delta)

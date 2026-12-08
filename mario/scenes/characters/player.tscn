@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://jv7myyw816em" path="res://assets/player/Jump (32x32).png" id="4_2l4js"]
 [ext_resource type="Script" uid="uid://br87ph4asimpp" path="res://scripts/fsm/player/jump.gd" id="7_6eyoc"]
 [ext_resource type="Script" uid="uid://dl1y722kxv5er" path="res://scripts/fsm/player/fall.gd" id="8_eojnx"]
+[ext_resource type="Script" uid="uid://btpu8huigyvk5" path="res://scripts/fsm/player/fly.gd" id="11_k4v7y"]
 [ext_resource type="AudioStream" uid="uid://bj7cwyl6n5ded" path="res://assets/audio/step.ogg" id="11_xhtjm"]
 [ext_resource type="AudioStream" uid="uid://cm3j3dh475paa" path="res://assets/audio/jump.ogg" id="12_k4v7y"]
 [ext_resource type="AudioStream" uid="uid://fsnw6pe7q7gh" path="res://assets/audio/landing.ogg" id="13_xrqxk"]
@@ -250,6 +251,9 @@ script = ExtResource("7_6eyoc")
 
 [node name="fall" type="Node" parent="fsm" unique_id=1457915855]
 script = ExtResource("8_eojnx")
+
+[node name="fly" type="Node" parent="fsm" unique_id=1403476792]
+script = ExtResource("11_k4v7y")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1064613267]
 
