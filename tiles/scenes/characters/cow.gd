@@ -1,25 +1,51 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+var hunger = 1
+var hunger_decay: float = 0.02
+var speed = 100
 
+var behaviour_tree: BTNode
+var player: CharacterBody2D = null
 
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+func _ready() -> void:
+	player = GameWorld.player
+	
+	var player_close_for_flee = IsClose.new()
+	var low_hunger = LowHunger.new()
+	
+	
+	var flee = FleeAction.new()
+	var chase = ChaseAction.new()
+	
+	
+	
+	var flee_seq = BTSequence.new()
+	
+	var fseq: Array[BTNode] = [low_hunger, player_close_for_flee, flee] 
+	
+	flee_seq.children = fseq
+	
+	
+	var chase_seq = BTSequence.new()
+	
+	var cseq: Array[BTNode]= [player_close_for_flee, chase]
+	chase_seq.children = cseq
+	
+	var root = BTSelector.new()
+	var rsel: Array[BTNode] = [ flee_seq, chase_seq ]
+	
+	root.children = rsel
+	behaviour_tree = root
+	
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
-	move_and_slide()
+func _process(delta: float) -> void:
+	if player:
+		behaviour_tree.tick(self)
+		
+	hunger -= hunger_decay * delta
+	if hunger < 0:
+		hunger = 0
+		
+		
+				
