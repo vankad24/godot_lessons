@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0g8yuvxdehom" path="res://scenes/world/random_forest.gd" id="1_idvus"]
 [ext_resource type="TileSet" uid="uid://jbwuodrro3sk" path="res://assets/tilesets/water.tres" id="1_n3gnq"]
+[ext_resource type="PackedScene" uid="uid://dsiufd27um3cl" path="res://scenes/characters/cow.tscn" id="2_soxfb"]
 [ext_resource type="TileSet" uid="uid://rj78o3u0x1xp" path="res://assets/ground-tileset-autotiles.tres" id="3_idvus"]
 [ext_resource type="Texture2D" uid="uid://dbtqvlmwufwxo" path="res://assets/objects/grass_biom.png" id="4_idvus"]
 [ext_resource type="PackedScene" uid="uid://epqcuai30rpu" path="res://scenes/items/teleport.tscn" id="5_kvuur"]
@@ -29,6 +30,8 @@ sources/0 = SubResource("TileSetAtlasSource_kvuur")
 y_sort_enabled = true
 script = ExtResource("1_idvus")
 random_type = 1
+creature = ExtResource("2_soxfb")
+ncreatures = 10
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1112469530]
 

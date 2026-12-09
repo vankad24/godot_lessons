@@ -16,7 +16,7 @@ enum RandomType {
 @onready var ground: TileMapLayer = $Ground
 @onready var decorations: TileMapLayer = $Decorations
 @onready var teleport = $Teleport
-
+@onready var creatures = $Creatures
 
 var map: Array[Array]
 
@@ -26,8 +26,10 @@ func _place_character(character: CharacterBody2D):
 	#character.global_position = Vector2(0,0)
 	var pos: Vector2i = MapGen._get_random_free_cell(map)
 	character.global_position = ground.map_to_local(pos)
-	
-	pos = MapGen._get_random_free_cell(map)
+
+func _place_teleport():
+	var pos: Vector2i = MapGen._get_random_free_cell(map)
+
 	teleport.global_position = ground.map_to_local(pos)
 	
 
@@ -40,6 +42,12 @@ func _ready() -> void:
 		RandomType.Perlin:
 			map = MapGen._perlin_map(size)
 			MapGen._decorate(map, 0.2)
+			_place_teleport()
+			for i in ncreatures:
+				var c = creature.instantiate()
+				_place_character(c)
+				creatures.add_child(c)
+				
 		RandomType.Kruskal: map = MapGen._kruskal_map(size)
 
 	

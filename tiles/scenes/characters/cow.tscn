@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dsiufd27um3cl"]
+
+[ext_resource type="Script" uid="uid://cmikep5lh7rbt" path="res://scenes/characters/cow.gd" id="1_y67nu"]
+[ext_resource type="Texture2D" uid="uid://cn7sdgfp8i2lp" path="res://assets/characters/cow_spritesheet.png" id="1_yaibl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y67nu"]
+radius = 6.250014
+height = 20.0
+
+[node name="Cow" type="CharacterBody2D" unique_id=252641676]
+script = ExtResource("1_y67nu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=571030703]
+texture = ExtResource("1_yaibl")
+hframes = 3
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=835438472]
+position = Vector2(0, 5)
+rotation = 1.5707964
+scale = Vector2(0.9599979, 1)
+shape = SubResource("CapsuleShape2D_y67nu")
