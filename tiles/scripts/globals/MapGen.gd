@@ -23,8 +23,63 @@ func _random_map(size: Vector2i) -> Array[Array]:
 
 func _perlin_map(size: Vector2i) -> Array[Array]:
 	var map: Array[Array] = _empty_map(size)
+	var noise = FastNoiseLite.new()
+	noise.frequency = 0.05
+	noise.fractal_type = FastNoiseLite.FRACTAL_FBM
+	noise.fractal_octaves = 3
+	noise.fractal_lacunarity = 2.0
+	noise.fractal_gain = 1
+	noise.noise_type = FastNoiseLite.TYPE_PERLIN
+	for x in size.x:
+		for y in size.y:
+			var noise_val = noise.get_noise_2d(x, y)
+			if noise_val > 0:
+				map[x][y] = 1
 	
 	return map
+
+func search(map: Array[Array] , lbl: int, y, x):
+	map[y][x]=lbl
+	for nb in neighbours:
+		var ny = y + nb.y
+		var nx = x + nb.x
+		if ny >0 and ny < map.size() and nx >0 and nx < map[0].size() and map[ny][nx] == -1:
+			search(map, lbl, ny, nx)
+			
+		
+func _get_biggest_label(map: Array[Array]) -> Array[Vector2i]:
+	var areas: Dictionary[int, Array] = {}
+	_label(map)
+	for y in map.size():
+		for x in map[0].size():
+			var lbl = map[y][x]
+			if lbl != 0:
+				var labels = areas.get_or_add(lbl, [])
+				labels.append(Vector2i(x,y))
+	
+	var max_label = -1000
+	var max_size = -1000
+	for key in areas:
+		var area_size = areas[key]
+		if area_size.size() > max_size:
+			max_size = area_size.size() 
+			max_label = key
+	return areas[max_label]
+
+
+func _label(map: Array[Array]):
+	for y in map.size():
+		for x in map[0].size():
+			map[y][x]*= -1
+			
+	var lbl = 0
+	for y in map.size():
+		for x in map[0].size():
+			if map[y][x]== -1:
+				lbl += 1
+				search(map, lbl, y, x)
+	
+	
 	
 # признаю честно, функция сгенерирована ChatGpt 
 func _kruskal_map(size: Vector2i) -> Array[Array]:
@@ -125,11 +180,12 @@ func _kruskal_find(parent: Array[int], node: int) -> int:
 
 
 func _get_random_free_cell(map: Array[Array]) -> Vector2i:
-	var cells: Array[Vector2i] = []
-	for y in map.size():
-		for x in map[0].size():
-			if map[y][x] > 0:
-				cells.append(Vector2i(x, y))
+	var cells: Array = []
+	cells = _get_biggest_label(map.duplicate_deep())
+	#for y in map.size():
+		#for x in map[0].size():
+			#if map[y][x] > 0:
+				#cells.append(Vector2i(x, y))
 	return cells[randi_range(0, cells.size())] if not cells.is_empty() else Vector2i(-1,-1)
 
 var neighbours = [
