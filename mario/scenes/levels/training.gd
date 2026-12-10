@@ -31,9 +31,17 @@ func _physics_process(delta: float) -> void:
 	)))
 	
 	var tile_data: TileData = tile_map.get_cell_tile_data(tile_pos)
-	if tile_data:
-		var isSliding = tile_data.get_custom_data("isSliding")
-		if isSliding:
-			player.sliding_speed.modify(&"sliding", 40, StatModifier.Op.ADD, 0.1)
-		
+	apply_tile_effects(tile_data)
 	
+	
+func apply_tile_effects(td: TileData) -> void:
+	if not td:
+		return
+	var sliding = td.get_custom_data("isSliding")
+	var speed = td.get_custom_data("speed")
+
+	if sliding:
+		player.sliding_speed.modify(&"surface_sliding", 40, StatModifier.Op.ADD, 0.1)
+
+	if speed != null:
+		player.speed.modify(&"surface_speed", speed, StatModifier.Op.MULT, 0.1)
