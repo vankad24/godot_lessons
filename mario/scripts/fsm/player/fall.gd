@@ -15,6 +15,10 @@ func physics_update(delta: float):
 		transition.emit(self, "idle")
 		actor.land_player.play()
 		return
+		
+	if actor.is_on_wall():
+		transition.emit(self, "slide")
+		return
 	
 func exit():
 	pass

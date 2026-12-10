@@ -7,6 +7,7 @@ var speed: Stat = sm.new_stat(300.0, 0.0)
 var sliding_speed: Stat = sm.new_stat(1.0, 1.0)
 var jump_velocity: Stat = sm.new_stat(400.0, 0.0)
 var gravity_scale: Stat = sm.new_stat(1.0, 0.0)
+var wall_slide_speed: Stat = sm.new_stat(70.0, 1.0)
 var stun_time: Stat = sm.new_stat(0.5, 0.0)
 var max_jumps: Stat = sm.new_stat(3.0, 1.0)
 var pickup_distance: Stat = sm.new_stat(40.0, 0.0)
@@ -48,6 +49,10 @@ func stop_with_sliding():
 
 func stop_hard():
 	velocity.x = 0
+
+func wall_slide():
+	velocity.y = move_toward(velocity.y, wall_slide_speed.value, 80)
+
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
