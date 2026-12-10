@@ -3,15 +3,29 @@ extends Node2D
 var camera: Camera2D
 var player: CharacterBody2D
 
-# Called when the node enters the scene tree for the first time.
+@onready var tile_map = $TileMapLayer
+
 func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var screen_size = get_viewport_rect().size
 	var camera_pos = camera.global_position
 	var half_w = screen_size.x / 2
 	var left_edge = camera_pos.x - half_w
 	var right_edge = camera_pos.x + half_w
+
+func _physics_process(delta: float) -> void:
+	var c = player.collision
+	var tile_pos = tile_map.local_to_map(tile_map.to_local(Vector2(
+		c.global_position.x,
+		c.global_position.y + c.shape.height * c.global_scale.y / 2 + 10 # +10 для сдвига до ног
+	)))
+	
+	var tile_data: TileData = tile_map.get_cell_tile_data(tile_pos)
+	if tile_data:
+		var isSliding = tile_data.get_custom_data("isSliding")
+		player.SLIDING_SPEED = 40 if isSliding else 1
+		
+	

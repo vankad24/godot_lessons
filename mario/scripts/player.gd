@@ -19,7 +19,7 @@ var jumps_left = 0
 @onready var jump_player: AudioStreamPlayer = $JumpPlayer
 @onready var land_player: AudioStreamPlayer = $LandPlayer
 @onready var camera: Camera2D = $Camera2D
-
+@onready var collision = $CollisionShape2D
 
 func jump():
 	velocity.y = JUMP_VELOCITY
