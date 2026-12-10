@@ -43,5 +43,5 @@ func apply_tile_effects(td: TileData) -> void:
 	if sliding:
 		player.sliding_speed.modify(&"surface_sliding", 40, StatModifier.Op.ADD, 0.1)
 
-	if speed != null:
+	if speed != null and speed > 0:
 		player.speed.modify(&"surface_speed", speed, StatModifier.Op.MULT, 0.1)
