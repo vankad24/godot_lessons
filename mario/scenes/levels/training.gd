@@ -6,7 +6,14 @@ var player: Player
 @onready var tile_map = $TileMapLayer
 
 func _ready() -> void:
-	pass # Replace with function body.
+	camera = player.camera
+	camera.enabled = true
+	camera.limit_left = 0
+	camera.limit_bottom = 648
+	camera.limit_top = 0
+	
+	player.position = $Spawn.global_position
+
 
 
 func _process(delta: float) -> void:
