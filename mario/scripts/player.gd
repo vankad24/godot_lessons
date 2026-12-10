@@ -1,15 +1,17 @@
 extends CharacterBody2D
+class_name Player
 
+var sm: StatManager = StatManager.new()
 
+var speed: Stat = sm.new_stat(300.0, 0.0)
+var sliding_speed: Stat = sm.new_stat(1.0, 1.0)
+var jump_velocity: Stat = sm.new_stat(400.0, 0.0)
+var gravity_scale: Stat = sm.new_stat(1.0, 0.0)
+var stun_time: Stat = sm.new_stat(0.5, 0.0)
+var max_jumps: Stat = sm.new_stat(3.0, 1.0)
+var pickup_distance: Stat = sm.new_stat(40.0, 0.0)
+var throw_force: Stat = sm.new_stat(400.0, 0.0)
 
-var SPEED = 300.0
-var SLIDING_SPEED = 1
-var JUMP_VELOCITY = -400.0
-var GRAVITY = 800
-var STUN_TIME = 0.5
-var PICKUP_DISTANCE = 40
-var THROW_FORCE = 400
-var MAX_JUMPS = 3
 
 var jumps_left = 0
 
@@ -22,27 +24,27 @@ var jumps_left = 0
 @onready var collision = $CollisionShape2D
 
 func jump():
-	velocity.y = JUMP_VELOCITY
+	velocity.y = -jump_velocity.value
 	jumps_left-=1
 	
 func reset_jumps():
-	jumps_left = MAX_JUMPS
+	jumps_left = max_jumps.value
 	
 func can_jump():
 	return jumps_left > 0
 
 func move(direction):
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * speed.value
 		sprite.flip_h = direction < 0
 
 func move_with_lerp(direction):
-	velocity.x = lerp(velocity.x, direction * SPEED, 0.2)
+	velocity.x = lerp(velocity.x, direction * speed.value, 0.2)
 	if direction:
 		sprite.flip_h = direction < 0
 
 func stop_with_sliding():
-	velocity.x = move_toward(velocity.x, 0, SPEED / SLIDING_SPEED)
+	velocity.x = move_toward(velocity.x, 0, speed.value / sliding_speed.value)
 
 func stop_hard():
 	velocity.x = 0
@@ -50,12 +52,15 @@ func stop_hard():
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * gravity_scale.value * delta
 
+	sm.tick(delta)
+	
 	move_and_slide()
 
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
+	print(area)
 	if area.is_in_group("slime"):
 		pass

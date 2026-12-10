@@ -270,3 +270,5 @@ bus = &"SFX"
 stream = ExtResource("13_xrqxk")
 volume_db = -7.0
 bus = &"SFX"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_hitbox_area_entered"]
