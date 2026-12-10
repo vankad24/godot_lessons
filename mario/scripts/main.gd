@@ -45,7 +45,17 @@ func pause():
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		pause()
-	
+
+	if event.is_action_pressed("toggle_fullscreen") and not event.is_echo():
+		toggle_fullscreen()
+
+func toggle_fullscreen() -> void:
+	var is_fullscreen := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	if is_fullscreen:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+
 	
 func save_settings():
 	var config: ConfigFile = ConfigFile.new()
