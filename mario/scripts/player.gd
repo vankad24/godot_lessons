@@ -55,6 +55,11 @@ func wall_slide():
 
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed(&"run"):
+		speed.modify(&"run", 1.5, StatModifier.Op.MULT)
+	elif Input.is_action_just_released(&"run"):
+		speed.remove_modifier(&"run")
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_scale.value * delta
