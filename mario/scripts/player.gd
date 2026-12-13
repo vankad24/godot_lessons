@@ -9,7 +9,7 @@ var jump_velocity: Stat = sm.new_stat(400.0, 0.0)
 var gravity_scale: Stat = sm.new_stat(1.0, 0.0)
 var wall_slide_speed: Stat = sm.new_stat(70.0, 1.0)
 var stun_time: Stat = sm.new_stat(0.5, 0.0)
-var max_jumps: Stat = sm.new_stat(3.0, 1.0)
+var max_jumps: Stat = sm.new_stat(1.0, 1.0)
 var pickup_distance: Stat = sm.new_stat(40.0, 0.0)
 var throw_force: Stat = sm.new_stat(400.0, 0.0)
 
@@ -24,9 +24,12 @@ var jumps_left = 0
 @onready var camera: Camera2D = $Camera2D
 @onready var collision = $CollisionShape2D
 
-func jump():
+func air_jump():
 	velocity.y = -jump_velocity.value
 	jumps_left-=1
+	
+func jump():
+	velocity.y = -jump_velocity.value
 	
 func reset_jumps():
 	jumps_left = max_jumps.value

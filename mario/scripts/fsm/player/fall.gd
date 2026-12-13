@@ -8,7 +8,7 @@ func physics_update(delta: float):
 	actor.move_with_lerp(direction)
 	
 	if Input.is_action_just_pressed("up") and actor.can_jump():
-		transition.emit(self, "jump")
+		transition.emit(self, "air_jump")
 		return
 	
 	if actor.is_on_floor():

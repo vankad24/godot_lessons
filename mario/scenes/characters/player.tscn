@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dkaxg3uhhtxch" path="res://scripts/player.gd" id="1_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://hbsxvxedn70c" path="res://assets/player/Fall (32x32).png" id="2_7vyk4"]
 [ext_resource type="Script" uid="uid://cjgoddes56far" path="res://scripts/fsm/player/idle.gd" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://bpy7k2medd5ky" path="res://assets/player/Double Jump (32x32).png" id="2_rpnd8"]
 [ext_resource type="Texture2D" uid="uid://dvq6bm5pgahum" path="res://assets/player/Run (32x32).png" id="2_tuyoq"]
 [ext_resource type="Script" uid="uid://53sysvh2q2ac" path="res://scripts/fsm/player/walk.gd" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://jv7myyw816em" path="res://assets/player/Jump (32x32).png" id="4_2l4js"]
@@ -16,6 +17,19 @@
 [ext_resource type="AudioStream" uid="uid://cm3j3dh475paa" path="res://assets/audio/jump.ogg" id="12_k4v7y"]
 [ext_resource type="Script" uid="uid://bsvfh8m7h2j81" path="res://scripts/fsm/player/slide.gd" id="13_g66nw"]
 [ext_resource type="AudioStream" uid="uid://fsnw6pe7q7gh" path="res://assets/audio/landing.ogg" id="13_xrqxk"]
+[ext_resource type="Script" uid="uid://c6r11jnrhw6th" path="res://scripts/fsm/player/air_jump.gd" id="15_d6tgn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2luo"]
+atlas = ExtResource("2_rpnd8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eir2k"]
+atlas = ExtResource("2_rpnd8")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inhyd"]
+atlas = ExtResource("2_rpnd8")
+region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jk2m4"]
 atlas = ExtResource("2_7vyk4")
@@ -141,6 +155,20 @@ region = Rect2(352, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_a2luo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eir2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inhyd")
+}],
+"loop": 1,
+"name": &"air_jump",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_jk2m4")
 }],
 "loop": 1,
@@ -264,8 +292,9 @@ script = ExtResource("1_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1231965940]
 sprite_frames = SubResource("SpriteFrames_7gti0")
-animation = &"slide"
-frame_progress = 0.64757156
+animation = &"idle"
+frame = 10
+frame_progress = 0.73601854
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=796784091]
 position = Vector2(0, 4)
@@ -298,6 +327,9 @@ script = ExtResource("11_k4v7y")
 
 [node name="slide" type="Node" parent="fsm" unique_id=415161437]
 script = ExtResource("13_g66nw")
+
+[node name="air_jump" type="Node" parent="fsm" unique_id=1708021839]
+script = ExtResource("15_d6tgn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1064613267]
 
