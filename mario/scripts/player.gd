@@ -42,7 +42,11 @@ func air_jump():
 	
 func jump():
 	velocity.y = -jump_velocity.value
-	
+
+func jump_from_wall():
+	velocity.y = -jump_velocity.value
+	velocity.x = speed.value * (2 if sprite.flip_h else -2)
+
 func reset_jumps():
 	jumps_left = max_jumps.value
 	
