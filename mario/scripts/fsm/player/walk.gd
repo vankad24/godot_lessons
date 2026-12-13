@@ -2,7 +2,7 @@ extends State
 
 
 func enter():
-	actor.sprite.play("walk")
+	actor.play_animation("walk")
 	
 func physics_update(delta: float):	
 	var player = actor as CharacterBody2D

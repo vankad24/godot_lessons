@@ -1,7 +1,7 @@
 extends State
 
 func enter():
-	actor.sprite.play("idle")
+	actor.play_animation("idle")
 	actor.reset_jumps()
 	
 func physics_update(delta: float) -> void:

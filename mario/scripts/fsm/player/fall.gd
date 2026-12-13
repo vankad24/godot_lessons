@@ -1,7 +1,7 @@
 extends State
 
 func enter():
-	actor.sprite.play("fall")
+	actor.play_animation("fall")
 
 func physics_update(delta: float):
 	var direction := Input.get_axis("left", "right")
