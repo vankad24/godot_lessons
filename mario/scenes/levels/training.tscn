@@ -209,7 +209,7 @@ repeat_size = Vector2(1152, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Parallax2D3" unique_id=1358249428]
-position = Vector2(0, 160)
+position = Vector2(0, 150)
 scale = Vector2(3.6, 3.6)
 texture = ExtResource("4_0cppu")
 centered = false
