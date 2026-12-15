@@ -3,7 +3,7 @@ extends Node2D
 var camera: Camera2D
 var player: Player
 
-@onready var tile_map = $Tiles/TileMapLayer
+@onready var tile_map = $Tiles/Grass
 
 func _ready() -> void:
 	camera = player.camera
