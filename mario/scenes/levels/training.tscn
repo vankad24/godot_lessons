@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://d0aln34o6o63v"]
 
-[ext_resource type="Texture2D" uid="uid://dy6rf3t4d4dxd" path="res://assets/parallax/parallax-mountain-bg.png" id="1_dry5s"]
 [ext_resource type="Script" uid="uid://dwjg5paofiqfu" path="res://scenes/levels/training.gd" id="1_pw68u"]
-[ext_resource type="Texture2D" uid="uid://c73s0jgnxlksg" path="res://assets/parallax/parallax-mountain-montain-far.png" id="2_pw68u"]
-[ext_resource type="Texture2D" uid="uid://di5uftgri0ttj" path="res://assets/parallax/parallax-mountain-mountains.png" id="3_m0h13"]
-[ext_resource type="Texture2D" uid="uid://0kris3x5voa8" path="res://assets/parallax/parallax-mountain-foreground-trees.png" id="4_6b7eo"]
+[ext_resource type="Texture2D" uid="uid://uwnffedf8f2k" path="res://assets/parallax/back.png" id="2_0cppu"]
+[ext_resource type="Texture2D" uid="uid://c61pu0yx023mx" path="res://assets/parallax/4.png" id="3_dsldh"]
+[ext_resource type="Texture2D" uid="uid://ce7chqf0ikxv" path="res://assets/parallax/5.png" id="4_0cppu"]
 [ext_resource type="AudioStream" uid="uid://decg16iayc54a" path="res://assets/audio/background_2.ogg" id="6_m0h13"]
 [ext_resource type="PackedScene" uid="uid://ioq1bk31sf7l" path="res://scenes/objects/bonus_box.tscn" id="6_m356l"]
 [ext_resource type="TileSet" uid="uid://dex4wy40txyln" path="res://assets/tiles/ground_tile_set.tres" id="9_0cppu"]
 [ext_resource type="Texture2D" uid="uid://baxq2iae7n4p2" path="res://assets/tiles/grass.png" id="10_0cppu"]
+[ext_resource type="Texture2D" uid="uid://c5memrs85wa1r" path="res://assets/objects/decorations.png" id="10_1tmor"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_stdit"]
 size = Vector2(4586, 52)
@@ -110,6 +110,73 @@ terrain_set_0/terrain_4/name = "Terrain 4"
 terrain_set_0/terrain_4/color = Color(0.15030622, 0.38698402, 0.92712265, 1)
 sources/0 = SubResource("TileSetAtlasSource_1tmor")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f70g4"]
+texture = ExtResource("10_1tmor")
+0:1/size_in_atlas = Vector2i(1, 3)
+0:1/0 = 0
+1:1/size_in_atlas = Vector2i(1, 3)
+1:1/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+2:3/0 = 0
+3:0/size_in_atlas = Vector2i(3, 4)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, 8)
+6:1/size_in_atlas = Vector2i(1, 3)
+6:1/0 = 0
+7:1/size_in_atlas = Vector2i(1, 3)
+7:1/0 = 0
+8:1/0 = 0
+8:2/0 = 0
+8:3/0 = 0
+9:1/size_in_atlas = Vector2i(3, 3)
+9:1/0 = 0
+12:2/size_in_atlas = Vector2i(1, 2)
+12:2/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+13:2/0 = 0
+13:3/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+10:5/0 = 0
+10:6/0 = 0
+11:5/0 = 0
+11:6/0 = 0
+12:5/0 = 0
+12:6/0 = 0
+13:5/0 = 0
+13:6/0 = 0
+9:4/0 = 0
+9:5/0 = 0
+9:6/0 = 0
+9:7/0 = 0
+9:8/0 = 0
+10:7/0 = 0
+10:8/0 = 0
+11:7/0 = 0
+11:8/0 = 0
+12:7/0 = 0
+12:8/0 = 0
+13:7/0 = 0
+13:8/0 = 0
+4:4/size_in_atlas = Vector2i(1, 2)
+4:4/0 = 0
+5:4/size_in_atlas = Vector2i(1, 2)
+5:4/0 = 0
+6:4/size_in_atlas = Vector2i(1, 2)
+6:4/0 = 0
+7:4/size_in_atlas = Vector2i(1, 2)
+7:4/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_aulb5"]
+sources/1 = SubResource("TileSetAtlasSource_f70g4")
+
 [node name="Training" type="Node2D" unique_id=508223971]
 script = ExtResource("1_pw68u")
 
@@ -121,8 +188,8 @@ repeat_size = Vector2(1152, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Parallax2D" unique_id=932402633]
-scale = Vector2(4.3, 4.3)
-texture = ExtResource("1_dry5s")
+scale = Vector2(3, 3)
+texture = ExtResource("2_0cppu")
 centered = false
 
 [node name="Parallax2D2" type="Parallax2D" parent="Background" unique_id=911116068]
@@ -131,8 +198,9 @@ repeat_size = Vector2(1152, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Parallax2D2" unique_id=670833099]
-scale = Vector2(4.3, 4.3)
-texture = ExtResource("2_pw68u")
+position = Vector2(0, 60)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("3_dsldh")
 centered = false
 
 [node name="Parallax2D3" type="Parallax2D" parent="Background" unique_id=1460023221]
@@ -141,17 +209,9 @@ repeat_size = Vector2(1152, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Parallax2D3" unique_id=1358249428]
-scale = Vector2(4.3, 4.3)
-texture = ExtResource("3_m0h13")
-centered = false
-
-[node name="Parallax2D4" type="Parallax2D" parent="Background" unique_id=1206567255]
-repeat_size = Vector2(2252, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/Parallax2D4" unique_id=679918119]
-scale = Vector2(4.3, 4.3)
-texture = ExtResource("4_6b7eo")
+position = Vector2(0, 160)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("4_0cppu")
 centered = false
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=906906277]
@@ -183,3 +243,7 @@ tile_set = ExtResource("9_0cppu")
 [node name="Grass" type="TileMapLayer" parent="Tiles" unique_id=1655230364]
 tile_map_data = PackedByteArray("AAAbAAgAAAAAAAAAAAAcAAgAAAACAAAAAAAdAAUAAAADAAQAAAAfAAUAAAADAAMAAAAgAAgAAAAAAAIAAAAhAAgAAAACAAIAAAAYAAoAAAACAAAAAAAXAAoAAAABAAAAAAAWAAoAAAABAAAAAAAVAAoAAAAAAAAAAAAZAAkAAAAAAAIAAAAaAAkAAAABAAIAAAA=")
 tile_set = SubResource("TileSet_fpj8u")
+
+[node name="Decorations" type="TileMapLayer" parent="Tiles" unique_id=1576206013]
+tile_map_data = PackedByteArray("AAAWAAgAAQADAAAAAAAZAAcAAQABAAEAAAATAAgAAQAAAAEAAAARAAgAAQAJAAEAAAA=")
+tile_set = SubResource("TileSet_aulb5")
