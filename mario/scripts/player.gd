@@ -1,6 +1,11 @@
 extends CharacterBody2D
 class_name Player
 
+
+signal health_changed(current: float, max_val: float)
+signal died
+
+
 var sm: StatManager = StatManager.new()
 
 var speed: Stat = sm.new_stat(300.0, 0.0)
@@ -12,8 +17,15 @@ var stun_time: Stat = sm.new_stat(0.5, 0.0)
 var max_jumps: Stat = sm.new_stat(2.0, 1.0)
 var pickup_distance: Stat = sm.new_stat(40.0, 0.0)
 var throw_force: Stat = sm.new_stat(400.0, 0.0)
+var max_health: Stat = sm.new_stat(5.0, 1.0)
 
-
+var current_health: float = 5.0:
+	set(v):
+		current_health = clampf(v, 0.0, max_health.value)
+		health_changed.emit(current_health, max_health.value)
+		if is_zero_approx(current_health):
+			died.emit()
+			
 var jumps_left: int = 0
 var is_animation_finished: bool = true
 var next_animation_name: String = ""
