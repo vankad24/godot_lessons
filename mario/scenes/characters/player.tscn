@@ -284,6 +284,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qhqgy"]
+radius = 8.0
 height = 22.0
 
 [node name="Player" type="CharacterBody2D" unique_id=935870915]
@@ -292,7 +293,7 @@ script = ExtResource("1_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1231965940]
 sprite_frames = SubResource("SpriteFrames_7gti0")
-animation = &"air_jump"
+animation = &"slide"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=796784091]
 position = Vector2(0, 4)
