@@ -13,6 +13,7 @@ func _ready() -> void:
 	camera.limit_top = 0
 	
 	player.position = $Spawn.global_position
+	player.heal_full()
 
 
 

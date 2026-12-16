@@ -2,12 +2,12 @@ class_name PauseMenu
 extends Control
 
 @onready var continue_button: Button = %ContinueButton
-@onready var quit_button: Button = %QuitButton
+@onready var main_menu_button: Button = %MainMenuButton
 var main: Main
 
 func _ready() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
-	quit_button.pressed.connect(_on_quit_pressed)
+	main_menu_button.pressed.connect(_on_main_menu_pressed)
 	visibility_changed.connect(_on_visibility_changed)
 
 
@@ -20,6 +20,6 @@ func _on_continue_pressed() -> void:
 	main.toggle_pause()
 
 
-func _on_quit_pressed() -> void:
-	main.quit()
+func _on_main_menu_pressed() -> void:
+	main.return_to_main_menu()
 	

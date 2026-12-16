@@ -1,9 +1,9 @@
 extends Node2D
 
-
+@onready var sprite := $AnimatedSprite2D
 
 func _ready() -> void:
-	pass
+	sprite.play("default")
 
 
 func _process(delta: float) -> void:
