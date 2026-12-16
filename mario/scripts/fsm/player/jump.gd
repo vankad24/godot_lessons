@@ -1,7 +1,7 @@
 extends State
 
 func enter():
-	if actor.is_on_wall():
+	if actor.is_on_wall() and not actor.is_on_floor():
 		actor.jump_from_wall()
 	else:
 		actor.jump()
