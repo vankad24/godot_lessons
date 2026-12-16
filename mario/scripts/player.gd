@@ -23,7 +23,7 @@ var current_health: float = 5.0:
 	set(v):
 		current_health = clampf(v, 0.0, max_health.value)
 		health_changed.emit(current_health, max_health.value)
-		if is_zero_approx(current_health):
+		if is_zero_approx(current_health) or current_health < 0:
 			died.emit()
 			
 var jumps_left: int = 0
@@ -37,6 +37,19 @@ var next_animation_name: String = ""
 @onready var land_player: AudioStreamPlayer = $LandPlayer
 @onready var camera: Camera2D = $Camera2D
 @onready var collision = $CollisionShape2D
+
+func take_damage(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	current_health -= amount
+
+func heal(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	current_health += amount
+
+func heal_full():
+	current_health = max_health.value
 
 # проигрывает незацикленные анимации до конца, а зацикленные может прерывать
 func play_animation(name):

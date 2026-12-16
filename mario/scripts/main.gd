@@ -14,6 +14,7 @@ var levels: Dictionary = {
 
 func _ready() -> void:	
 	#menu.update_levels(levels.keys())
+	hud._set_player(player)
 	load_level(levels.keys()[0])
 	#menu.level_changed.connect(load_level)
 	
