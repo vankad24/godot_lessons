@@ -1,3 +1,4 @@
+class_name Main
 extends Node2D
 
 var current_level: Node2D = null
@@ -14,7 +15,10 @@ var levels: Dictionary = {
 
 func _ready() -> void:	
 	#menu.update_levels(levels.keys())
+	
 	hud._set_player(player)
+	menu.main = self
+	
 	load_level(levels.keys()[0])
 	#menu.level_changed.connect(load_level)
 	
@@ -34,7 +38,7 @@ func load_level(name):
 		level.add_child(current_level)
 		
 	
-func pause():
+func toggle_pause():
 	if not menu.visible:
 		get_tree().paused = true
 		menu.visible = true
@@ -42,11 +46,15 @@ func pause():
 		get_tree().paused = false
 		menu.visible = false
 	
+func quit():
+	get_tree().paused = false
+	get_tree().quit()
+
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
-		pause()
-
+		toggle_pause()
+		
 	if event.is_action_pressed("toggle_fullscreen") and not event.is_echo():
 		toggle_fullscreen()
 

@@ -22,11 +22,14 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [node name="Main" type="Node2D" unique_id=1573340051]
+process_mode = 3
 script = ExtResource("1_0wfyh")
 
 [node name="Level" type="Node" parent="." unique_id=148665970]
+process_mode = 1
 
 [node name="Player" parent="." unique_id=935870915 instance=ExtResource("1_o5qli")]
+process_mode = 1
 position = Vector2(256, 114)
 scale = Vector2(2, 2)
 
