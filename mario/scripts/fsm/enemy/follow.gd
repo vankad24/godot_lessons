@@ -1,5 +1,7 @@
 extends State
 
+const STOP_DISTANCE: float = 4.0
+
 
 func enter() -> void:
 	actor.play_animation("walk")
@@ -16,13 +18,13 @@ func physics_update(delta: float) -> void:
 		return
 
 	var dx: float = actor.player.global_position.x - actor.global_position.x
+	if absf(dx) <= STOP_DISTANCE:
+		actor.stop_with_sliding()
+		return
+
 	var move_direction = 1 if dx > 0.0 else -1
 	actor.direction = move_direction
-
-	if move_direction != 0:
-		actor.move(move_direction)
-	else:
-		actor.stop_with_sliding()
+	actor.move(move_direction)
 
 func exit() -> void:
 	actor.speed.remove_modifier(&"follow")

@@ -25,7 +25,6 @@ texture_filter = 1
 script = ExtResource("1_ujs46")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2011339521]
-animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2096760814]
 position = Vector2(0, 1)
