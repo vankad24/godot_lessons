@@ -289,6 +289,7 @@ height = 22.0
 
 [node name="Player" type="CharacterBody2D" unique_id=935870915]
 z_index = 1
+texture_filter = 1
 script = ExtResource("1_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1231965940]

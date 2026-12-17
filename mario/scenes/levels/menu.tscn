@@ -212,9 +212,6 @@ scale = Vector2(3.6, 3.6)
 texture = ExtResource("4_0cppu")
 centered = false
 
-[node name="Spawn" type="Marker2D" parent="." unique_id=906906277]
-position = Vector2(609, 381)
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1267789524]
 stream = ExtResource("6_m0h13")
 autoplay = true
