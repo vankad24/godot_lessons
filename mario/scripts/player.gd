@@ -51,6 +51,10 @@ func heal(amount: float) -> void:
 func heal_full():
 	current_health = max_health.value
 
+func reset():
+	heal_full()
+	sm.clear_all_modifiers()
+
 # проигрывает незацикленные анимации до конца, а зацикленные может прерывать
 func play_animation(name):
 	if is_animation_finished:
