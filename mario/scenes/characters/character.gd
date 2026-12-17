@@ -122,4 +122,8 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_scale.value * delta
 
+	var screen_size = get_viewport_rect().size
+	if position.y > screen_size.y + 200:
+		die()
+	
 	sm.tick(delta)
