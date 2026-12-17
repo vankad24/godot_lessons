@@ -22,6 +22,8 @@ func _ready() -> void:
 	menu.main = self
 	main_menu.main = self
 	
+	player.died.connect(return_to_main_menu)
+	
 	_open_main_menu()
 	#menu.level_changed.connect(load_level)
 	

@@ -5,12 +5,18 @@ class_name Player
 @onready var step_player: AudioStreamPlayer = $StepPlayer
 @onready var jump_player: AudioStreamPlayer = $JumpPlayer
 @onready var land_player: AudioStreamPlayer = $LandPlayer
+@onready var hit_player: AudioStreamPlayer = $HitPlayer
 @onready var camera: Camera2D = $Camera2D
 @onready var feet_marker = $FeetMarker
 
 func get_feet_position():
 	return feet_marker.global_position
 
+func reset():
+	heal_full()
+	sm.clear_all_modifiers()
+	is_animation_finished = true
+	fsm.change_state(fsm.current_state, &"idle")	
 
 func _ready() -> void:
 	super._ready()
@@ -33,6 +39,14 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+func hit(damage):
+	if fsm.current_state.name != "die":
+		fsm.change_state(fsm.current_state, &"hit")
+		take_damage(damage) # вызовется die если нужно
 
+
+func request_die():
+	fsm.change_state(fsm.current_state, &"die")	
+	
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	pass

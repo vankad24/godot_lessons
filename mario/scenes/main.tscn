@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c6qn7pyfgj16s" path="res://scenes/characters/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://c2hp8hsask0xh" path="res://scripts/ui/hud.gd" id="2_hud"]
 [ext_resource type="Script" uid="uid://dd44wqehvq81g" path="res://scripts/ui/menu.gd" id="3_menu"]
-[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="4_mainmenu"]
+[ext_resource type="Script" uid="uid://hkfrox04f3cy" path="res://scripts/ui/main_menu.gd" id="4_mainmenu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 32.0
@@ -110,7 +110,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_mainmenu")
 
-[node name="Center" type="CenterContainer" parent="UI/MainMenu"]
+[node name="Center" type="CenterContainer" parent="UI/MainMenu" unique_id=495781630]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -118,23 +118,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="UI/MainMenu/Center"]
+[node name="Panel" type="PanelContainer" parent="UI/MainMenu/Center" unique_id=873043110]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="VBox" type="VBoxContainer" parent="UI/MainMenu/Center/Panel"]
+[node name="VBox" type="VBoxContainer" parent="UI/MainMenu/Center/Panel" unique_id=458654047]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="StartGameButton" type="Button" parent="UI/MainMenu/Center/Panel/VBox"]
+[node name="StartGameButton" type="Button" parent="UI/MainMenu/Center/Panel/VBox" unique_id=1308636315]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Начать игру"
 
-[node name="MainMenuQuitButton" type="Button" parent="UI/MainMenu/Center/Panel/VBox"]
+[node name="MainMenuQuitButton" type="Button" parent="UI/MainMenu/Center/Panel/VBox" unique_id=892862731]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2

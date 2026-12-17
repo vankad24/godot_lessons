@@ -27,7 +27,7 @@ func _ready() -> void:
 
 
 func change_state(old_state: State, new_state_name: String):
-	#print("change state: ", new_state_name)
+	print(actor.name, " change state: ", new_state_name)
 	if old_state != current_state:
 		print("какая-то фигня, был state: ",old_state," сейчас ", current_state, " стал ", new_state_name)
 		return

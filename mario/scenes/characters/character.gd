@@ -19,8 +19,8 @@ var current_health: float = 1.0:
 	set(v):
 		current_health = clampf(v, 0.0, max_health.value)
 		health_changed.emit(current_health, max_health.value)
-		if is_zero_approx(current_health) or current_health < 0:
-			died.emit()
+		if is_zero_approx(current_health) or current_health <= 0:
+			request_die()
 			
 var jumps_left: int = 0
 var is_animation_finished: bool = true
@@ -28,6 +28,7 @@ var next_animation_name: String = ""
 
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var fsm: FSM = $fsm
 
 
 func take_damage(amount: float) -> void:
@@ -42,10 +43,6 @@ func heal(amount: float) -> void:
 
 func heal_full():
 	current_health = max_health.value
-
-func reset():
-	heal_full()
-	sm.clear_all_modifiers()
 
 # проигрывает незацикленные анимации до конца, а зацикленные может прерывать
 func play_animation(name):
@@ -93,8 +90,11 @@ func stop_hard():
 func wall_slide():
 	velocity.y = move_toward(velocity.y, wall_slide_speed.value, 80)
 
-
-
+func request_die():
+	pass
+	
+func die() -> void:
+	died.emit()
 
 # у анимации должно быть выключено зацикливание!
 func _on_sprite_animation_finished() -> void:
