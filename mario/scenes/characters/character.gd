@@ -29,7 +29,11 @@ var next_animation_name: String = ""
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var fsm: FSM = $fsm
+@onready var feet_marker: Marker2D = $FeetMarker
 
+
+func get_feet_position() -> Vector2:
+	return feet_marker.global_position
 
 func take_damage(amount: float) -> void:
 	if amount <= 0.0:

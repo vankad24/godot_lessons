@@ -7,10 +7,6 @@ class_name Player
 @onready var land_player: AudioStreamPlayer = $LandPlayer
 @onready var hit_player: AudioStreamPlayer = $HitPlayer
 @onready var camera: Camera2D = $Camera2D
-@onready var feet_marker = $FeetMarker
-
-func get_feet_position():
-	return feet_marker.global_position
 
 func reset():
 	heal_full()
