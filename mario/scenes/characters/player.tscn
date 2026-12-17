@@ -22,7 +22,8 @@
 [ext_resource type="Script" uid="uid://c6r11jnrhw6th" path="res://scripts/fsm/player/air_jump.gd" id="15_d6tgn"]
 [ext_resource type="Script" uid="uid://ck817kc1scynp" path="res://scripts/fsm/player/hit.gd" id="17_a2luo"]
 [ext_resource type="Script" uid="uid://cumgs0hcoxol4" path="res://scripts/fsm/player/die.gd" id="18_eir2k"]
-[ext_resource type="AudioStream" uid="uid://bffvnn1m2b7ri" path="res://assets/audio/hit.ogg" id="20_kmyvj"]
+[ext_resource type="AudioStream" uid="uid://rc4nyel1x51r" path="res://assets/audio/hit.mp3" id="23_inhyd"]
+[ext_resource type="AudioStream" uid="uid://yf0h7dry1jvj" path="res://assets/audio/pickup.ogg" id="24_wqk1x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a2luo"]
 atlas = ExtResource("2_rpnd8")
@@ -436,8 +437,14 @@ volume_db = -7.0
 bus = &"SFX"
 
 [node name="HitPlayer" type="AudioStreamPlayer" parent="." unique_id=1177705095]
-stream = ExtResource("20_kmyvj")
-volume_db = -7.0
+stream = ExtResource("23_inhyd")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="PickupPlayer" type="AudioStreamPlayer" parent="." unique_id=453074826]
+stream = ExtResource("24_wqk1x")
+volume_db = -10.0
+pitch_scale = 1.3
 bus = &"SFX"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_hitbox_area_entered"]

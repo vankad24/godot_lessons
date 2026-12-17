@@ -43,4 +43,5 @@ func _on_body_entered(body: Node2D) -> void:
 	var player := body as Player
 	data.apply(player)
 	collected.emit(data, player)
+	player.pickup_player.play()
 	queue_free()

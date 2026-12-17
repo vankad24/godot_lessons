@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://uwnffedf8f2k" path="res://assets/parallax/back.png" id="2_0cppu"]
 [ext_resource type="Texture2D" uid="uid://c61pu0yx023mx" path="res://assets/parallax/4.png" id="3_dsldh"]
 [ext_resource type="Texture2D" uid="uid://ce7chqf0ikxv" path="res://assets/parallax/5.png" id="4_0cppu"]
-[ext_resource type="AudioStream" uid="uid://decg16iayc54a" path="res://assets/audio/background_2.ogg" id="6_m0h13"]
+[ext_resource type="AudioStream" uid="uid://sp7tl0e8i27r" path="res://assets/audio/background.ogg" id="6_m0h13"]
 [ext_resource type="PackedScene" uid="uid://ioq1bk31sf7l" path="res://scenes/objects/bonus_box.tscn" id="6_m356l"]
 [ext_resource type="TileSet" uid="uid://dex4wy40txyln" path="res://assets/tiles/ground_tile_set.tres" id="9_0cppu"]
 [ext_resource type="Texture2D" uid="uid://baxq2iae7n4p2" path="res://assets/tiles/grass.png" id="10_0cppu"]

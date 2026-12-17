@@ -6,6 +6,7 @@ class_name Player
 @onready var jump_player: AudioStreamPlayer = $JumpPlayer
 @onready var land_player: AudioStreamPlayer = $LandPlayer
 @onready var hit_player: AudioStreamPlayer = $HitPlayer
+@onready var pickup_player: AudioStreamPlayer = $PickupPlayer
 @onready var camera: Camera2D = $Camera2D
 
 func reset():
