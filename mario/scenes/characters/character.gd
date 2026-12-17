@@ -1,5 +1,5 @@
 extends CharacterBody2D
-class_name Player
+class_name Character
 
 
 signal health_changed(current: float, max_val: float)
@@ -7,15 +7,15 @@ signal died
 
 var sm: StatManager = StatManager.new()
 
-var speed: Stat = sm.new_stat(300.0, 0.0)
-var sliding_speed: Stat = sm.new_stat(1.0, 1.0)
-var jump_velocity: Stat = sm.new_stat(400.0, 0.0)
-var gravity_scale: Stat = sm.new_stat(1.0, 0.0)
-var wall_slide_speed: Stat = sm.new_stat(70.0, 1.0)
-var max_jumps: Stat = sm.new_stat(2.0, 1.0)
-var max_health: Stat = sm.new_stat(5.0, 1.0)
+var speed: Stat
+var sliding_speed: Stat
+var jump_velocity: Stat
+var gravity_scale: Stat
+var max_health: Stat
+var wall_slide_speed: Stat
+var max_jumps: Stat
 
-var current_health: float = 5.0:
+var current_health: float = 1.0:
 	set(v):
 		current_health = clampf(v, 0.0, max_health.value)
 		health_changed.emit(current_health, max_health.value)
@@ -28,12 +28,6 @@ var next_animation_name: String = ""
 
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var step_player: AudioStreamPlayer = $StepPlayer
-@onready var jump_player: AudioStreamPlayer = $JumpPlayer
-@onready var land_player: AudioStreamPlayer = $LandPlayer
-@onready var camera: Camera2D = $Camera2D
-@onready var collision = $CollisionShape2D
-@onready var feet_marker = $FeetMarker
 
 
 func take_damage(amount: float) -> void:
@@ -99,25 +93,7 @@ func stop_hard():
 func wall_slide():
 	velocity.y = move_toward(velocity.y, wall_slide_speed.value, 80)
 
-func get_feet_position():
-	return feet_marker.global_position
 
-func _ready() -> void:
-	sprite.animation_finished.connect(_on_sprite_animation_finished)
-
-func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed(&"run"):
-		speed.modify(&"run", 1.5, StatModifier.Op.MULT)
-	elif Input.is_action_just_released(&"run"):
-		speed.remove_modifier(&"run")
-	
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * gravity_scale.value * delta
-
-	sm.tick(delta)
-	
-	move_and_slide()
 
 
 # у анимации должно быть выключено зацикливание!
@@ -127,5 +103,19 @@ func _on_sprite_animation_finished() -> void:
 		play_animation(next_animation_name)
 		next_animation_name = ""
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
+
+
+func _ready() -> void:
+	sprite.animation_finished.connect(_on_sprite_animation_finished)
+
+
+func _process(delta: float) -> void:
 	pass
+	
+	
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * gravity_scale.value * delta
+
+	sm.tick(delta)

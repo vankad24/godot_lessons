@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7m8814h75y37" path="res://scripts/fsm/fsm.gd" id="1_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://bpc2a2t723vc7" path="res://assets/player/Idle (32x32).png" id="1_qlg0r"]
-[ext_resource type="Script" uid="uid://dkaxg3uhhtxch" path="res://scripts/player.gd" id="1_tuyoq"]
+[ext_resource type="Script" uid="uid://dkaxg3uhhtxch" path="res://scenes/characters/player.gd" id="1_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://hbsxvxedn70c" path="res://assets/player/Fall (32x32).png" id="2_7vyk4"]
 [ext_resource type="Script" uid="uid://cjgoddes56far" path="res://scripts/fsm/player/idle.gd" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://bpy7k2medd5ky" path="res://assets/player/Double Jump (32x32).png" id="2_rpnd8"]

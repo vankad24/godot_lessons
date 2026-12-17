@@ -81,7 +81,7 @@
 2. Добавить `preload("res://scenes/levels/....tscn")` в `Main.levels`.
 3. Загрузить через `load_level("имя")`; при необходимости учесть камеру (`player.camera`), спавн и UI.
 
-## Игрок (`scripts/player.gd`, `scenes/characters/player.tscn`)
+## Игрок (`scenes/characters/player.gd`, `scenes/characters/player.tscn`)
 
 - `CharacterBody2D`, `class_name Player`.
 - Сигналы: `health_changed(current: float, max_val: float)`, `died`.
