@@ -5,7 +5,6 @@ class_name Player
 signal health_changed(current: float, max_val: float)
 signal died
 
-
 var sm: StatManager = StatManager.new()
 
 var speed: Stat = sm.new_stat(300.0, 0.0)
@@ -13,10 +12,7 @@ var sliding_speed: Stat = sm.new_stat(1.0, 1.0)
 var jump_velocity: Stat = sm.new_stat(400.0, 0.0)
 var gravity_scale: Stat = sm.new_stat(1.0, 0.0)
 var wall_slide_speed: Stat = sm.new_stat(70.0, 1.0)
-var stun_time: Stat = sm.new_stat(0.5, 0.0)
 var max_jumps: Stat = sm.new_stat(2.0, 1.0)
-var pickup_distance: Stat = sm.new_stat(40.0, 0.0)
-var throw_force: Stat = sm.new_stat(400.0, 0.0)
 var max_health: Stat = sm.new_stat(5.0, 1.0)
 
 var current_health: float = 5.0:
@@ -37,6 +33,8 @@ var next_animation_name: String = ""
 @onready var land_player: AudioStreamPlayer = $LandPlayer
 @onready var camera: Camera2D = $Camera2D
 @onready var collision = $CollisionShape2D
+@onready var feet_marker = $FeetMarker
+
 
 func take_damage(amount: float) -> void:
 	if amount <= 0.0:
@@ -101,6 +99,9 @@ func stop_hard():
 func wall_slide():
 	velocity.y = move_toward(velocity.y, wall_slide_speed.value, 80)
 
+func get_feet_position():
+	return feet_marker.global_position
+
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_sprite_animation_finished)
 
@@ -127,6 +128,4 @@ func _on_sprite_animation_finished() -> void:
 		next_animation_name = ""
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	print(area)
-	if area.is_in_group("slime"):
-		pass
+	pass

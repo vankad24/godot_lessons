@@ -6,8 +6,7 @@ signal transition(
 	new_state_name: String
 )
 
-var actor: Node
-var sprite: AnimatedSprite2D
+var actor: Node2D
 var state_machine: FSM
 
 

@@ -294,11 +294,14 @@ script = ExtResource("1_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1231965940]
 sprite_frames = SubResource("SpriteFrames_7gti0")
-animation = &"slide"
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=796784091]
 position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_qhqgy")
+
+[node name="FeetMarker" type="Marker2D" parent="." unique_id=214259571]
+position = Vector2(0, 18)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1934370526]
 
