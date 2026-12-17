@@ -1,5 +1,5 @@
 extends Character
-class_name Mushroom
+class_name Enemy
 
 @export_group("Movement")
 @export var walk_speed: float = 40.0

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://baxq2iae7n4p2" path="res://assets/tiles/grass.png" id="10_0cppu"]
 [ext_resource type="Texture2D" uid="uid://c5memrs85wa1r" path="res://assets/objects/decorations.png" id="10_1tmor"]
 [ext_resource type="PackedScene" uid="uid://bv3c8mapaq3c0" path="res://scenes/characters/enemies/mushroom.tscn" id="10_f70g4"]
+[ext_resource type="PackedScene" uid="uid://b5tdn2y1ahlmy" path="res://scenes/characters/enemies/crazy_mushroom.tscn" id="11_1tmor"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1tmor"]
 texture = ExtResource("10_0cppu")
@@ -277,6 +278,9 @@ tile_set = SubResource("TileSet_aulb5")
 
 [node name="Enemies" type="Node2D" parent="Level" unique_id=1842557899]
 
-[node name="Mushroom" parent="Level/Enemies" unique_id=1860387059 instance=ExtResource("10_f70g4")]
-position = Vector2(232.43245, 147.56757)
+[node name="Mushroom" parent="Level/Enemies" unique_id=1475732130 instance=ExtResource("10_f70g4")]
+position = Vector2(52.7027, 151.35135)
 scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CrazyMushroom" parent="Level/Enemies" unique_id=1860387059 instance=ExtResource("11_1tmor")]
+position = Vector2(253.24324, 149.45946)

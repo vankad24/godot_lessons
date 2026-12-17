@@ -7,6 +7,7 @@ func enter() -> void:
 	activated = false
 	actor.play_animation("die")
 	_timer = 2
+	actor.stop_hard()
 	#actor.sprite.animation_finished.connect(actor.die, CONNECT_ONE_SHOT)
 
 

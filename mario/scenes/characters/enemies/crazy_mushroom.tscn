@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://b5tdn2y1ahlmy"]
+
+[ext_resource type="PackedScene" uid="uid://ijvibw3cudfu" path="res://scenes/characters/enemies/enemy.tscn" id="1_aovvm"]
+[ext_resource type="Texture2D" uid="uid://ck6booin5lh5h" path="res://assets/enemies/Mushrooms_16x16.png" id="2_v0vms"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4pqc"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(128, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8i06i"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(144, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vtan"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(160, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgm0r"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(176, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ag35p"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(256, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jw3rt"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(272, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43m7i"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(288, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r14s"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(304, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in0p0"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(0, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogw25"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(16, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x750"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(32, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epwuj"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(48, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjjoa"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(64, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qg83"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(80, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2vl0"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(96, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbhkd"]
+atlas = ExtResource("2_v0vms")
+region = Rect2(112, 256, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0vms"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4pqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8i06i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vtan")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgm0r")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ag35p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jw3rt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43m7i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r14s")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_in0p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogw25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4x750")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epwuj")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjjoa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qg83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2vl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bbhkd")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8e52f"]
+radius = 120.0
+
+[node name="CrazyMushroom" unique_id=1860387059 instance=ExtResource("1_aovvm")]
+walk_speed = 70.0
+direction_change_interval = 3.0
+idle_chance = 0.1
+damage = 2.0
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=2011339521]
+sprite_frames = SubResource("SpriteFrames_v0vms")
+animation = &"idle"
+
+[node name="CollisionShape2D" parent="player_detect_area" parent_id_path=PackedInt32Array(1038174426) index="0" unique_id=1645214508]
+shape = SubResource("CircleShape2D_8e52f")
