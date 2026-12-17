@@ -4,8 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://uwnffedf8f2k" path="res://assets/parallax/back.png" id="2_0cppu"]
 [ext_resource type="Texture2D" uid="uid://c61pu0yx023mx" path="res://assets/parallax/4.png" id="3_dsldh"]
 [ext_resource type="Texture2D" uid="uid://ce7chqf0ikxv" path="res://assets/parallax/5.png" id="4_0cppu"]
+[ext_resource type="PackedScene" uid="uid://cqcfxqqcq260x" path="res://scenes/items/pickup.tscn" id="6_1tmor"]
 [ext_resource type="AudioStream" uid="uid://decg16iayc54a" path="res://assets/audio/background_2.ogg" id="6_m0h13"]
 [ext_resource type="PackedScene" uid="uid://ioq1bk31sf7l" path="res://scenes/objects/bonus_box.tscn" id="6_m356l"]
+[ext_resource type="Resource" uid="uid://bvrccmfgxkhm5" path="res://scripts/items/resources/heart.tres" id="7_f70g4"]
 [ext_resource type="TileSet" uid="uid://dex4wy40txyln" path="res://assets/tiles/ground_tile_set.tres" id="9_0cppu"]
 [ext_resource type="Texture2D" uid="uid://baxq2iae7n4p2" path="res://assets/tiles/grass.png" id="10_0cppu"]
 [ext_resource type="Texture2D" uid="uid://c5memrs85wa1r" path="res://assets/objects/decorations.png" id="10_1tmor"]
@@ -151,14 +153,19 @@ texture = ExtResource("10_1tmor")
 9:6/0 = 0
 9:7/0 = 0
 9:8/0 = 0
+9:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -6.7029743, 8, -4.091425, 8, 1.3057747, -8, -0.78346443)
 10:7/0 = 0
 10:8/0 = 0
+10:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.4396324, 8, -2.3503933, 8, 3.5691166, -8, 1.828085)
 11:7/0 = 0
 11:8/0 = 0
+11:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -2.8727036, 8, -3.220909, 8, 2.6986008, -8, 2.6986008)
 12:7/0 = 0
 12:8/0 = 0
+12:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -2.8727036, 8, -4.9619427, 8, 1.1316719, -8, 2.6986008)
 13:7/0 = 0
 13:8/0 = 0
+13:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.484251, 8, -6.5288715, 8, -0.60936165, -8, 1.1316719)
 4:4/size_in_atlas = Vector2i(1, 2)
 4:4/0 = 0
 5:4/size_in_atlas = Vector2i(1, 2)
@@ -172,6 +179,7 @@ texture = ExtResource("10_1tmor")
 2:6/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_aulb5"]
+physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_f70g4")
 
 [node name="Training" type="Node2D" unique_id=508223971]
@@ -224,7 +232,11 @@ texture_filter = 1
 scale = Vector2(3.7, 3.7)
 
 [node name="Objects" type="Node2D" parent="Tiles" unique_id=624330008]
-scale = Vector2(0.9999999, 0.9999999)
+
+[node name="Pickup" parent="Tiles/Objects" unique_id=129990981 instance=ExtResource("6_1tmor")]
+position = Vector2(81.35135, 106.21622)
+scale = Vector2(0.99999994, 0.99999994)
+data = ExtResource("7_f70g4")
 
 [node name="BonusBox" parent="Tiles/Objects" unique_id=390274664 instance=ExtResource("6_m356l")]
 position = Vector2(24.324324, 103.78378)
