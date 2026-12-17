@@ -9,6 +9,7 @@
 [ext_resource type="TileSet" uid="uid://dex4wy40txyln" path="res://assets/tiles/ground_tile_set.tres" id="9_0cppu"]
 [ext_resource type="Texture2D" uid="uid://baxq2iae7n4p2" path="res://assets/tiles/grass.png" id="10_0cppu"]
 [ext_resource type="Texture2D" uid="uid://c5memrs85wa1r" path="res://assets/objects/decorations.png" id="10_1tmor"]
+[ext_resource type="PackedScene" uid="uid://bv3c8mapaq3c0" path="res://scenes/characters/enemies/mushroom.tscn" id="10_f70g4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1tmor"]
 texture = ExtResource("10_0cppu")
@@ -32,66 +33,90 @@ texture = ExtResource("10_0cppu")
 0:1/0/terrain_set = 0
 0:1/0/terrain = 1
 0:1/0/terrains_peering_bit/right_side = 1
+0:1/0/custom_data_0 = 1.1
 1:1/0 = 0
 1:1/0/terrain_set = 0
 1:1/0/terrain = 1
 1:1/0/terrains_peering_bit/right_side = 1
 1:1/0/terrains_peering_bit/left_side = 1
+1:1/0/custom_data_0 = 1.1
 2:1/0 = 0
 2:1/0/terrain_set = 0
 2:1/0/terrain = 1
 2:1/0/terrains_peering_bit/left_side = 1
+2:1/0/custom_data_0 = 1.1
 3:1/0 = 0
 3:1/0/terrain_set = 0
 3:1/0/terrain = 1
+3:1/0/custom_data_0 = 1.1
 0:2/0 = 0
 0:2/0/terrain_set = 0
 0:2/0/terrain = 2
 0:2/0/terrains_peering_bit/right_side = 2
+0:2/0/custom_data_0 = 0.5
 1:2/0 = 0
 1:2/0/terrain_set = 0
 1:2/0/terrain = 2
 1:2/0/terrains_peering_bit/right_side = 2
 1:2/0/terrains_peering_bit/left_side = 2
+1:2/0/custom_data_0 = 0.5
 2:2/0 = 0
 2:2/0/terrain_set = 0
 2:2/0/terrain = 2
 2:2/0/terrains_peering_bit/left_side = 2
+2:2/0/custom_data_0 = 0.5
 3:2/0 = 0
 3:2/0/terrain_set = 0
 3:2/0/terrain = 2
+3:2/0/custom_data_0 = 0.5
 0:3/0 = 0
 0:3/0/terrain_set = 0
 0:3/0/terrain = 3
 0:3/0/terrains_peering_bit/right_side = 3
+0:3/0/custom_data_0 = 1.1
+0:3/0/custom_data_1 = 20.0
 1:3/0 = 0
 1:3/0/terrain_set = 0
 1:3/0/terrain = 3
 1:3/0/terrains_peering_bit/right_side = 3
 1:3/0/terrains_peering_bit/left_side = 3
+1:3/0/custom_data_0 = 1.1
+1:3/0/custom_data_1 = 20.0
 2:3/0 = 0
 2:3/0/terrain_set = 0
 2:3/0/terrain = 3
 2:3/0/terrains_peering_bit/left_side = 3
+2:3/0/custom_data_0 = 1.1
+2:3/0/custom_data_1 = 20.0
 3:3/0 = 0
 3:3/0/terrain_set = 0
 3:3/0/terrain = 3
+3:3/0/custom_data_0 = 1.1
+3:3/0/custom_data_1 = 20.0
 0:4/0 = 0
 0:4/0/terrain_set = 0
 0:4/0/terrain = 4
 0:4/0/terrains_peering_bit/right_side = 4
+0:4/0/custom_data_0 = 1.3
+0:4/0/custom_data_1 = 40.0
 1:4/0 = 0
 1:4/0/terrain_set = 0
 1:4/0/terrain = 4
 1:4/0/terrains_peering_bit/right_side = 4
 1:4/0/terrains_peering_bit/left_side = 4
+1:4/0/custom_data_0 = 1.3
+1:4/0/custom_data_1 = 40.0
 2:4/0 = 0
 2:4/0/terrain_set = 0
 2:4/0/terrain = 4
 2:4/0/terrains_peering_bit/left_side = 4
+2:4/0/custom_data_0 = 1.3
+2:4/0/custom_data_1 = 40.0
 3:4/0 = 0
 3:4/0/terrain_set = 0
 3:4/0/terrain = 4
+3:4/0/custom_data_0 = 1.3
+3:4/0/custom_data_1 = 40.0
 
 [sub_resource type="TileSet" id="TileSet_fpj8u"]
 terrain_set_0/mode = 2
@@ -105,6 +130,10 @@ terrain_set_0/terrain_3/name = "Terrain 3"
 terrain_set_0/terrain_3/color = Color(1, 1, 1, 1)
 terrain_set_0/terrain_4/name = "Terrain 4"
 terrain_set_0/terrain_4/color = Color(0.15030622, 0.38698402, 0.92712265, 1)
+custom_data_layer_0/name = "speed"
+custom_data_layer_0/type = 3
+custom_data_layer_1/name = "sliding_speed"
+custom_data_layer_1/type = 3
 sources/0 = SubResource("TileSetAtlasSource_1tmor")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f70g4"]
@@ -225,23 +254,29 @@ stream = ExtResource("6_m0h13")
 autoplay = true
 bus = &"Music"
 
-[node name="Tiles" type="Node2D" parent="." unique_id=147068570]
+[node name="Level" type="Node2D" parent="." unique_id=147068570]
 texture_filter = 1
 scale = Vector2(3.7, 3.7)
 
-[node name="Objects" type="Node2D" parent="Tiles" unique_id=624330008]
+[node name="Objects" type="Node2D" parent="Level" unique_id=624330008]
 
-[node name="BonusBox" parent="Tiles/Objects" unique_id=390274664 instance=ExtResource("6_m356l")]
+[node name="BonusBox" parent="Level/Objects" unique_id=390274664 instance=ExtResource("6_m356l")]
 position = Vector2(24.324324, 103.78378)
 
-[node name="Ground" type="TileMapLayer" parent="Tiles" unique_id=1973683160]
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=1973683160]
 tile_map_data = PackedByteArray("AAAfAAoAAAABAAEAAAAeAAoAAAABAAEAAAAdAAoAAAABAAEAAAAcAAoAAAABAAEAAAAbAAoAAAABAAEAAAAaAAoAAAABAAEAAAAZAAoAAAADAAQAAAAYAAoAAAAAAAAAAAAhAAoAAAACAAQAAAAgAAoAAAABAAEAAAAcAAkAAAABAAEAAAAbAAkAAAADAAQAAAAaAAkAAAABAAAAAAAZAAkAAAAAAAAAAAAhAAkAAAACAAEAAAAhAAgAAAACAAAAAAAgAAkAAAABAAEAAAAgAAgAAAABAAAAAAAfAAkAAAABAAEAAAAfAAgAAAABAAAAAAAeAAkAAAABAAEAAAAeAAgAAAABAAAAAAAdAAkAAAABAAEAAAAdAAgAAAABAAAAAAAcAAgAAAABAAAAAAAbAAgAAAAAAAAAAAAjAAsAAAACAAIAAAAjAAoAAAACAAAAAAAiAAsAAAABAAIAAAAiAAoAAAABAAAAAAAhAAsAAAABAAIAAAAgAAsAAAABAAIAAAAfAAsAAAABAAIAAAAeAAsAAAABAAIAAAAdAAsAAAABAAIAAAAcAAsAAAABAAIAAAAbAAsAAAABAAIAAAAaAAsAAAABAAIAAAAZAAsAAAABAAIAAAAYAAsAAAAAAAIAAAAdAAcAAAADAAEAAAAdAAYAAAADAAEAAAAdAAUAAAADAAAAAAAfAAcAAAADAAEAAAAfAAYAAAADAAEAAAAfAAUAAAADAAAAAAAXAAoAAQACAAMAAAAWAAoAAQABAAMAAAAVAAoAAQABAAMAAAACAAYAAQADAAMAAAAAAAYAAQACAAMAAAD//wYAAQABAAMAAAD+/wYAAQAAAAMAAAAMAAgABwADAAIAAAAMAAcABwAAAAEAAAAMAAYABwAAAAEAAAAMAAUABwAAAAEAAAAMAAQABwADAAEAAAANAAUABwABAAAAAAAOAAUABwABAAAAAAAPAAUABwACAAMAAAAOAAYABwACAAIAAAANAAYABwAAAAQAAAANAAcABwACAAIAAAAMAAMABwADAAEAAAAMAAIABwADAAEAAAAMAAEABwADAAEAAAAMAAAABwADAAEAAAAMAP//BwADAAAAAAAUAAoAAQABAAMAAAATAAoAAQABAAMAAAASAAoAAQABAAMAAAARAAoAAQABAAMAAAAQAAoAAQABAAMAAAAPAAoAAQABAAMAAAAOAAoAAQABAAMAAAANAAoAAQABAAMAAAAMAAoAAQABAAMAAAALAAoAAQABAAMAAAAKAAoAAQABAAMAAAAJAAoAAQABAAMAAAAIAAoAAQABAAMAAAAHAAoAAQABAAMAAAAGAAoAAQABAAMAAAAFAAoAAQABAAMAAAAEAAoAAQABAAMAAAADAAoAAQABAAMAAAACAAoAAQABAAMAAAABAAoAAQABAAMAAAAAAAoAAQABAAMAAAD//woAAQABAAMAAAD+/woAAQABAAMAAAD9/woAAQABAAMAAAD8/woAAQAAAAMAAAA=")
 tile_set = ExtResource("9_0cppu")
 
-[node name="Grass" type="TileMapLayer" parent="Tiles" unique_id=1655230364]
+[node name="Grass" type="TileMapLayer" parent="Level" unique_id=1655230364]
 tile_map_data = PackedByteArray("AAAbAAgAAAAAAAAAAAAcAAgAAAACAAAAAAAdAAUAAAADAAQAAAAfAAUAAAADAAMAAAAgAAgAAAAAAAIAAAAhAAgAAAACAAIAAAAYAAoAAAACAAAAAAAXAAoAAAABAAAAAAAWAAoAAAABAAAAAAAVAAoAAAAAAAAAAAAZAAkAAAAAAAIAAAAaAAkAAAABAAIAAAA=")
 tile_set = SubResource("TileSet_fpj8u")
 
-[node name="Decorations" type="TileMapLayer" parent="Tiles" unique_id=1576206013]
+[node name="Decorations" type="TileMapLayer" parent="Level" unique_id=1576206013]
 tile_map_data = PackedByteArray("AAAWAAgAAQADAAAAAAAZAAcAAQABAAEAAAATAAgAAQAAAAEAAAARAAgAAQAJAAEAAAA=")
 tile_set = SubResource("TileSet_aulb5")
+
+[node name="Enemies" type="Node2D" parent="Level" unique_id=1842557899]
+
+[node name="Mushroom" parent="Level/Enemies" unique_id=1860387059 instance=ExtResource("10_f70g4")]
+position = Vector2(232.43245, 147.56757)
+scale = Vector2(0.99999994, 0.99999994)
