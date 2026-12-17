@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cqcfxqqcq260x" path="res://scenes/items/pickup.tscn" id="6_1tmor"]
 [ext_resource type="AudioStream" uid="uid://decg16iayc54a" path="res://assets/audio/background_2.ogg" id="6_m0h13"]
 [ext_resource type="PackedScene" uid="uid://ioq1bk31sf7l" path="res://scenes/objects/bonus_box.tscn" id="6_m356l"]
-[ext_resource type="Resource" uid="uid://bvrccmfgxkhm5" path="res://scripts/items/resources/heart.tres" id="7_f70g4"]
+[ext_resource type="Resource" uid="uid://d2hv55ld2ql4l" path="res://scripts/items/resources/Apple.tres" id="7_1tmor"]
 [ext_resource type="TileSet" uid="uid://dex4wy40txyln" path="res://assets/tiles/ground_tile_set.tres" id="9_0cppu"]
 [ext_resource type="Texture2D" uid="uid://baxq2iae7n4p2" path="res://assets/tiles/grass.png" id="10_0cppu"]
 [ext_resource type="Texture2D" uid="uid://c5memrs85wa1r" path="res://assets/objects/decorations.png" id="10_1tmor"]
@@ -236,7 +236,7 @@ scale = Vector2(3.7, 3.7)
 [node name="Pickup" parent="Tiles/Objects" unique_id=129990981 instance=ExtResource("6_1tmor")]
 position = Vector2(81.35135, 106.21622)
 scale = Vector2(0.99999994, 0.99999994)
-data = ExtResource("7_f70g4")
+data = ExtResource("7_1tmor")
 
 [node name="BonusBox" parent="Tiles/Objects" unique_id=390274664 instance=ExtResource("6_m356l")]
 position = Vector2(24.324324, 103.78378)
