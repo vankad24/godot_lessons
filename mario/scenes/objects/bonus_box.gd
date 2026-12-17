@@ -33,7 +33,7 @@ func activate(_player: Player):
 	_activated = true
 
 	var item: ItemData = items.pick_random()
-	var parent := get_parent()
+	var parent := _get_spawn_parent()
 	var spawn_position := global_position
 
 	var pickup := PICKUP_SCENE.instantiate() as Pickup
@@ -46,6 +46,18 @@ func activate(_player: Player):
 	)
 	pickup.angular_velocity = deg_to_rad(randf_range(-max_spawn_angular_velocity, max_spawn_angular_velocity))
 	queue_free()
+
+
+func _get_spawn_parent() -> Node:
+	var fallback := get_parent()
+	var node := fallback
+	while node != null:
+		if not node is Node2D:
+			return node
+		if (node as Node2D).global_transform.get_scale().is_equal_approx(Vector2.ONE):
+			return node
+		node = node.get_parent()
+	return fallback
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
