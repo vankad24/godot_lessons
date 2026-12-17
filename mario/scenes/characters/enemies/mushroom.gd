@@ -77,3 +77,4 @@ func _on_die_area_body_entered(body: Node2D) -> void:
 	player = body as Player
 	if player.get_feet_position().y < global_position.y:
 		request_die()
+		player.jump()
