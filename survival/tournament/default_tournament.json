@@ -1,0 +1,13 @@
+{
+  "controllers": [
+	{"name": "random", "script": "res://controllers/bot_random.gd"},
+	{"name": "greedy", "script": "res://controllers/bot_greedy.gd"},
+	{"name": "cautious", "script": "res://controllers/bot_cautious.gd"},
+	{"name": "student", "script": "res://controllers/controller.gd"}
+  ],
+  "seeds": [1, 2, 3, 4, 5],
+  "matches_per_seed": 2,
+  "lineup_size": 8,
+  "max_ticks": 500,
+  "record_matches": true
+}

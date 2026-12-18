@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SurvivalConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/survival_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+width = 30
+height = 30
+agents_count = 8
+food_count = 50
+max_health = 100
+start_health = 100
+max_energy = 100
+start_energy = 60
+vision_radius = 4
+max_ticks = 500
+base_energy_cost = 1
+move_energy_cost = 2
+food_energy = 25
+starvation_damage = 2
+attack_damage = 10
+wall_density = 0.12
