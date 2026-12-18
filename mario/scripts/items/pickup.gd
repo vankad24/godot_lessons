@@ -3,6 +3,8 @@ extends RigidBody2D
 
 signal collected(data: ItemData, player: Player)
 
+const FLOATING_TEXT_SCENE: PackedScene = preload("res://scenes/objects/floating_text.tscn")
+
 @export var data: ItemData
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -44,4 +46,15 @@ func _on_body_entered(body: Node2D) -> void:
 	data.apply(player)
 	collected.emit(data, player)
 	player.pickup_player.play()
+	_spawn_floating_text(data.get_description(), player)
 	queue_free()
+
+
+func _spawn_floating_text(text: String, player: Player) -> void:
+	if text.is_empty():
+		return
+	var floating_text := FLOATING_TEXT_SCENE.instantiate() as FloatingText
+	floating_text.text = text
+	get_parent().add_child(floating_text)
+	floating_text.global_position = player.global_position + Vector2(0.0, -36.0)
+	floating_text.start()

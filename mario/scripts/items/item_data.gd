@@ -19,3 +19,9 @@ extends Resource
 func apply(player: Player) -> void:
 	if effect != null:
 		effect.apply(player)
+
+
+func get_description() -> String:
+	if effect == null:
+		return ""
+	return effect.get_description()

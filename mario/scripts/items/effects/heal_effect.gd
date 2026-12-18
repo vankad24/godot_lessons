@@ -6,3 +6,7 @@ extends ItemEffect
 
 func apply(player: Player) -> void:
 	player.heal(amount)
+
+
+func get_description() -> String:
+	return "Восстановление здоровья"

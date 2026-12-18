@@ -45,3 +45,16 @@ func apply(player: Player) -> void:
 				StatModifier.Op.ADD,
 				-1.0
 			)
+
+
+func get_description() -> String:
+	match stat:
+		StatType.JUMP_VELOCITY:
+			return "Увеличение прыжка"
+		StatType.SPEED:
+			return "Бонус скорости"
+		StatType.MAX_JUMPS:
+			return "Доп. прыжок"
+		StatType.MAX_HEALTH:
+			return "Доп. здоровье"
+	return ""
