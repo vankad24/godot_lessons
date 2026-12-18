@@ -16,8 +16,6 @@ var levels: Dictionary = {
 
 
 func _ready() -> void:	
-	#menu.update_levels(levels.keys())
-	
 	hud._set_player(player)
 	menu.main = self
 	main_menu.main = self
@@ -25,10 +23,7 @@ func _ready() -> void:
 	player.died.connect(return_to_main_menu)
 	
 	_open_main_menu()
-	#menu.level_changed.connect(load_level)
 	
-	load_settings()
-
 
 func start_game() -> void:
 	_close_main_menu()
@@ -97,25 +92,3 @@ func toggle_fullscreen() -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-
-	
-func save_settings():
-	var config: ConfigFile = ConfigFile.new()
-	var settings = menu.get_settings()
-	for key in settings:
-		config.set_value("general", key, settings[key])
-		config.save("user://mario.cfg")
-	
-	
-func load_settings():	
-	#await get_parent().ready # wait root node to finish init and @onready
-
-	var config: ConfigFile = ConfigFile.new()
-	var result = config.load("user://mario.cfg")
-	var settings: Dictionary = {}
-	if result == OK:
-		for key in config.get_section_keys("general"):
-			settings[key] = config.get_value("general", key)
-			
-	
-	#menu.load_settings(settings)
