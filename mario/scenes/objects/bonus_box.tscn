@@ -113,7 +113,7 @@ animations = [{
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aulb5"]
-size = Vector2(16, 18)
+size = Vector2(12, 13)
 
 [node name="BonusBox" type="StaticBody2D" unique_id=390274664]
 script = ExtResource("1_1t7li")
@@ -128,7 +128,7 @@ shape = SubResource("RectangleShape2D_7gti0")
 [node name="Area2D" type="Area2D" parent="." unique_id=489465539]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=422485307]
-position = Vector2(0, 1)
+position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_aulb5")
 
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -35,6 +35,7 @@ func activate(_player: Player):
 	var item: ItemData = items.pick_random()
 	var parent := _get_spawn_parent()
 	var spawn_position := global_position
+	print(item)
 
 	var pickup := PICKUP_SCENE.instantiate() as Pickup
 	pickup.data = item
