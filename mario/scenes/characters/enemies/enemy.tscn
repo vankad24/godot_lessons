@@ -17,8 +17,9 @@ radius = 80.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
 size = Vector2(25, 8)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_die"]
-size = Vector2(2.25, 2)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wqk1x"]
+radius = 1.5
+height = 10.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1860387059]
 texture_filter = 1
@@ -50,8 +51,9 @@ shape = SubResource("RectangleShape2D_attack")
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="die_area" unique_id=1208788114]
-position = Vector2(0, -5.5)
-shape = SubResource("RectangleShape2D_die")
+position = Vector2(0, -4.6)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_wqk1x")
 
 [node name="fsm" type="Node" parent="." unique_id=1938805172 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_n8t4p")
