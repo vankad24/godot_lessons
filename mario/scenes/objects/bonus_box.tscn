@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://gnox6edh1g3a" path="res://scenes/objects/bonus_box.gd" id="1_1t7li"]
 [ext_resource type="Texture2D" uid="uid://c3la6l757ajgx" path="res://assets/objects/eventBlock_.png" id="2_rg2rn"]
+[ext_resource type="Script" uid="uid://dnou0bee0sgdq" path="res://scenes/objects/bonus_box_shard.gd" id="3_shard"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5vgxu"]
 atlas = ExtResource("2_rg2rn")
@@ -109,6 +110,22 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_shard_tl"]
+atlas = ExtResource("2_rg2rn")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shard_tr"]
+atlas = ExtResource("2_rg2rn")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shard_bl"]
+atlas = ExtResource("2_rg2rn")
+region = Rect2(0, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shard_br"]
+atlas = ExtResource("2_rg2rn")
+region = Rect2(8, 8, 8, 8)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7gti0"]
 size = Vector2(16, 16)
 
@@ -121,6 +138,29 @@ script = ExtResource("1_1t7li")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1245997176]
 sprite_frames = SubResource("SpriteFrames_7gti0")
 frame_progress = 0.84454393
+
+[node name="Shards" type="Node2D" parent="." unique_id=188671095]
+visible = false
+
+[node name="ShardTL" type="Sprite2D" parent="Shards" unique_id=1507060748]
+position = Vector2(-4, -4)
+texture = SubResource("AtlasTexture_shard_tl")
+script = ExtResource("3_shard")
+
+[node name="ShardTR" type="Sprite2D" parent="Shards" unique_id=1151443220]
+position = Vector2(4, -4)
+texture = SubResource("AtlasTexture_shard_tr")
+script = ExtResource("3_shard")
+
+[node name="ShardBL" type="Sprite2D" parent="Shards" unique_id=2145919870]
+position = Vector2(-4, 4)
+texture = SubResource("AtlasTexture_shard_bl")
+script = ExtResource("3_shard")
+
+[node name="ShardBR" type="Sprite2D" parent="Shards" unique_id=862252072]
+position = Vector2(4, 4)
+texture = SubResource("AtlasTexture_shard_br")
+script = ExtResource("3_shard")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067914676]
 shape = SubResource("RectangleShape2D_7gti0")
