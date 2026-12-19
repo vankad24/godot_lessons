@@ -4,3 +4,4 @@
 
 *.uid
 *.import
+/build/
